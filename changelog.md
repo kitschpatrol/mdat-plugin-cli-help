@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 (Node.js support requirements have sometimes increased in minor or patch releases.)
 
+Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
+
+## [3.4.3] - 2026-12-02
+
+### Documentation
+
+- Add a changelog covering prior releases.
+- Update the README’s pull request guidance and document the roles of ksc, mdat, and chagent.
+
+### Maintenance
+
+- Raise the declared runtime requirement for lognow to ^0.8.9.
+- Refresh shared-config, mdat, Commander, tsdown, and Vitest, update pnpm to 12.25.1, and remove an unused rule callback parameter flagged by the new lint rules.
+- Generate changelog entries with chagent ^0.8.0 during `pnpm release` and update the GitHub release-notes action to v3.0.0.
+- Refresh GitHub Actions for CI, dependency-update pull requests, and repository metadata sync.
+
 ## [3.4.2] - 2026-11-01
 
 ### Maintenance
@@ -338,3 +354,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [3.4.0]: https://github.com/kitschpatrol/mdat-plugin-cli-help/compare/v3.3.0...v3.4.0
 [3.4.1]: https://github.com/kitschpatrol/mdat-plugin-cli-help/compare/v3.4.0...v3.4.1
 [3.4.2]: https://github.com/kitschpatrol/mdat-plugin-cli-help/compare/v3.4.1...v3.4.2
+[3.4.3]: https://github.com/kitschpatrol/mdat-plugin-cli-help/compare/v3.4.2...v3.4.3
