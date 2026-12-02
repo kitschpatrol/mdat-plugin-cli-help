@@ -11,7 +11,7 @@ const DEFAULT_HEADING_LEVEL = 4
 const MAX_HEADING_LEVEL = 6
 
 const cliHelpRule: Rule = {
-	async content(options?, _context?) {
+	async content(options?) {
 		const validOptions = z
 			.object({
 				command: z.string().optional(),
