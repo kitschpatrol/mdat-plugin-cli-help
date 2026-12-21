@@ -6,6 +6,12 @@ import type { Command, ProgramInfo } from './parsers/index'
  */
 export const DEFAULT_HEADING_LEVEL = 5
 
+/**
+ * A pipe preceded by an even number of backslashes (including none), which
+ * would otherwise end a table cell.
+ */
+const UNESCAPED_PIPE_REGEX = /(?<!\\)((?:\\\\)*)\|/gv
+
 type CommandContext = {
 	canRecurse: boolean
 	commandsOnly: boolean
@@ -187,17 +193,35 @@ function formatUsage(programInfo: ProgramInfo, context: CommandContext): string 
 function toMarkdownTable(header: string[], rows: string[][]): string {
 	// Clean empty columns
 	const emptyColumnsIndexes = findEmptyColumns(rows)
-	header = header.filter((_, index) => !emptyColumnsIndexes.includes(index))
-	rows = rows.map((row) => row.filter((_, index) => !emptyColumnsIndexes.includes(index)))
+	// Array methods rather than iterator helpers, which are measurably slower here
+	const columnIndexes = header
+		.map((_, index) => index)
+		.filter((index) => !emptyColumnsIndexes.includes(index))
 
 	let markdown = ''
-	markdown += `| ${header.join(' | ')} |\n`
-	markdown += `| ${header.map(() => '---').join(' | ')} |\n`
+	markdown += `| ${columnIndexes.map((index) => header[index]).join(' | ')} |\n`
+	markdown += `| ${columnIndexes.map(() => '---').join(' | ')} |\n`
 	for (const row of rows) {
-		markdown += `| ${row.join(' | ')} |\n`
+		// Pick and escape cells in one pass, since a separate filter pass is measurably slower
+		markdown += `| ${columnIndexes.map((index) => escapeTableCell(row[index] ?? '')).join(' | ')} |\n`
 	}
 
 	return markdown
+}
+
+/**
+ * Escape pipes in table cell content so they don't split the cell. This
+ * includes pipes in code spans, since GFM splits cells before parsing inline
+ * content, then reads `\|` as a literal pipe, even in code.
+ *
+ * A pipe already preceded by an odd number of backslashes is left alone: GitHub
+ * would keep it in the cell either way, but remark (which mdat uses to parse
+ * rule output) reads `\\|` as an escaped backslash followed by a cell
+ * delimiter.
+ */
+function escapeTableCell(cell: string): string {
+	// Most cells have no pipes, so skip the regex for them
+	return cell.includes('|') ? cell.replaceAll(UNESCAPED_PIPE_REGEX, String.raw`$1\|`) : cell
 }
 
 function findEmptyColumns(rows: string[][]): number[] {
