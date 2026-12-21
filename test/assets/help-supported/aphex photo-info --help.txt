@@ -1,0 +1,16 @@
+OVERVIEW: Get photo asset information for given identifiers (UUID, file name,
+image title, album name, or photo path)
+
+USAGE: aphex photo-info [--case-sensitive] [<identifiers> ...]
+
+ARGUMENTS:
+  <identifiers>           Photo or album identifiers (UUIDs, file names, album
+                          names, image titles, or photo paths). If no
+                          identifiers are provided, returns all photos in the
+                          library.
+
+OPTIONS:
+  -c, --case-sensitive    Case sensitive matching
+  --version               Show the version.
+  -h, --help              Show help information.
+

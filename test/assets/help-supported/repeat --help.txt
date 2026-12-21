@@ -1,0 +1,10 @@
+USAGE: repeat [--count <count>] [--include-counter] <phrase>
+
+ARGUMENTS:
+  <phrase>                The phrase to repeat.
+
+OPTIONS:
+  --count <count>         How many times to repeat 'phrase'.
+  --include-counter       Include a counter with each repetition.
+  -h, --help              Show help information.
+

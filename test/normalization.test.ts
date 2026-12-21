@@ -20,10 +20,17 @@ const wideEnv = { ...process.env, COLUMNS: '200' }
 /**
  * Execute a fixture CLI script and parse its --help output.
  */
-async function getFixtureHelp(script: string): Promise<{ parsed: ProgramInfo; raw: string }> {
-	const { stderr, stdout } = await execa('node', [`${fixturesDirectory}/${script}`, '--help'], {
-		env: wideEnv,
-	})
+async function getFixtureHelp(
+	script: string,
+	subcommands: string[] = [],
+): Promise<{ parsed: ProgramInfo; raw: string }> {
+	const { stderr, stdout } = await execa(
+		'node',
+		[`${fixturesDirectory}/${script}`, ...subcommands, '--help'],
+		{
+			env: wideEnv,
+		},
+	)
 
 	const raw = stdout === '' ? stderr : stdout
 	const parsed = helpStringToObject(raw)
@@ -39,17 +46,21 @@ describe('cross-framework normalization', { timeout: 30_000 }, () => {
 	let meowParsed: ProgramInfo
 	let yargsParsed: ProgramInfo
 	let commanderParsed: ProgramInfo
+	let swiftParsed: ProgramInfo
 
 	beforeAll(async () => {
-		const [meow, yargs, commander] = await Promise.all([
+		const [meow, yargs, commander, swift] = await Promise.all([
 			getFixtureHelp('meow-cli.js'),
 			getFixtureHelp('yargs-cli.js'),
 			getFixtureHelp('commander-cli.js'),
+			// Replays help output captured from ./swift/Sources/test-cli
+			getFixtureHelp('swift-argument-parser-cli.js', ['test-cli']),
 		])
 
 		meowParsed = meow.parsed
 		yargsParsed = yargs.parsed
 		commanderParsed = commander.parsed
+		swiftParsed = swift.parsed
 	})
 
 	it('should parse meow fixture help output', () => {
@@ -70,11 +81,18 @@ describe('cross-framework normalization', { timeout: 30_000 }, () => {
 		expect(commanderParsed).toMatchSnapshot()
 	})
 
+	it('should parse swift argument parser fixture help output', () => {
+		expect(swiftParsed).toBeDefined()
+		expect(swiftParsed.commandName).toBe('test-cli')
+		expect(swiftParsed).toMatchSnapshot()
+	})
+
 	it('should produce equivalent descriptions across all frameworks', () => {
-		// All three should have the same description
+		// All four should have the same description
 		expect(yargsParsed.description).toBe('A test CLI for normalization verification.')
 		expect(commanderParsed.description).toBe('A test CLI for normalization verification.')
 		expect(meowParsed.description).toBe('A test CLI for normalization verification.')
+		expect(swiftParsed.description).toBe('A test CLI for normalization verification.')
 	})
 
 	it('should produce equivalent --name option across all frameworks', () => {
@@ -82,26 +100,32 @@ describe('cross-framework normalization', { timeout: 30_000 }, () => {
 		const meowName = meowParsed.options?.find((o) => o.flags?.includes('--name'))
 		const yargsName = yargsParsed.options?.find((o) => o.flags?.includes('--name'))
 		const commanderName = commanderParsed.options?.find((o) => o.flags?.includes('--name'))
+		const swiftName = swiftParsed.options?.find((o) => o.flags?.includes('--name'))
 
 		// All should have --name flag
 		expect(meowName).toBeDefined()
 		expect(yargsName).toBeDefined()
 		expect(commanderName).toBeDefined()
+		expect(swiftName).toBeDefined()
 
 		// All should have -n alias
 		expect(meowName!.aliases).toContain('-n')
 		expect(yargsName!.aliases).toContain('-n')
 		expect(commanderName!.aliases).toContain('-n')
+		expect(swiftName!.aliases).toContain('-n')
 
 		// All should have "Name to greet" in description
 		expect(meowName!.description).toContain('Name to greet')
 		expect(yargsName!.description).toContain('Name to greet')
 		expect(commanderName!.description).toContain('Name to greet')
+		expect(swiftName!.description).toBe('Name to greet')
 
-		// Yargs and Commander should have a default value containing "world"
-		// (Yargs preserves quotes: "world", Commander strips them: world)
+		// Yargs, Commander, and Swift Argument Parser should have a default value
+		// containing "world" (Yargs preserves quotes: "world", Commander and Swift
+		// Argument Parser have none: world)
 		expect(yargsName!.defaultValue).toContain('world')
 		expect(commanderName!.defaultValue).toContain('world')
+		expect(swiftName!.defaultValue).toBe('world')
 	})
 
 	it('should produce equivalent --verbose option across all frameworks', () => {
@@ -109,16 +133,19 @@ describe('cross-framework normalization', { timeout: 30_000 }, () => {
 		const meowVerbose = meowParsed.options?.find((o) => o.flags?.includes('--verbose'))
 		const yargsVerbose = yargsParsed.options?.find((o) => o.flags?.includes('--verbose'))
 		const commanderVerbose = commanderParsed.options?.find((o) => o.flags?.includes('--verbose'))
+		const swiftVerbose = swiftParsed.options?.find((o) => o.flags?.includes('--verbose'))
 
 		// All should have --verbose flag
 		expect(meowVerbose).toBeDefined()
 		expect(yargsVerbose).toBeDefined()
 		expect(commanderVerbose).toBeDefined()
+		expect(swiftVerbose).toBeDefined()
 
 		// All should have similar descriptions
 		expect(meowVerbose!.description).toContain('Enable verbose output')
 		expect(yargsVerbose!.description).toContain('Enable verbose output')
 		expect(commanderVerbose!.description).toContain('Enable verbose output')
+		expect(swiftVerbose!.description).toContain('Enable verbose output')
 	})
 
 	it('should produce equivalent commands between yargs and commander', () => {
@@ -147,6 +174,22 @@ describe('cross-framework normalization', { timeout: 30_000 }, () => {
 		expect(commanderServe).toBeDefined()
 		expect(yargsServe!.description).toBe('Start a server')
 		expect(commanderServe!.description).toBe('Start a server')
+	})
+
+	it('should produce equivalent commands between commander and swift argument parser', () => {
+		// Swift Argument Parser doesn't list subcommand arguments, so compare the
+		// names and descriptions
+		const summarize = (commands: ProgramInfo['commands']) =>
+			commands?.map(({ commandName, description }) => ({ commandName, description }))
+
+		expect(summarize(swiftParsed.commands)).toEqual(summarize(commanderParsed.commands))
+	})
+
+	it('should set parentCommandName on swift argument parser commands for recursion', () => {
+		expect(swiftParsed.commands?.map((command) => command.parentCommandName)).toEqual([
+			'test-cli',
+			'test-cli',
+		])
 	})
 
 	it('should set parentCommandName on commander commands for recursion', () => {
@@ -218,6 +261,25 @@ describe('yargs wrapped output', { timeout: 30_000 }, () => {
 		expect(format).toBeDefined()
 
 		expect(parsed).toMatchSnapshot()
+	})
+})
+
+describe('swift argument parser recursive subcommand help', { timeout: 30_000 }, () => {
+	it('should recursively resolve swift argument parser subcommand help output', async () => {
+		const helpMarkdown = await getHelpMarkdown(
+			`${fixturesDirectory}/swift-argument-parser-cli.js`,
+			'--help',
+			2,
+			['test-cli'],
+		)
+
+		expect(helpMarkdown).toContain('Command: `test-cli`')
+		expect(helpMarkdown).toContain('Subcommand: `test-cli greet`')
+		expect(helpMarkdown).toContain('Subcommand: `test-cli serve`')
+		expect(helpMarkdown).toContain('Greet someone by name')
+		expect(helpMarkdown).toContain('Start a server')
+
+		expect(helpMarkdown).toMatchSnapshot()
 	})
 })
 

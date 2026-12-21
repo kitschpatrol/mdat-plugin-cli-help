@@ -19,7 +19,9 @@ const cliHelpRule: Rule = {
 				heading: z.union([z.boolean(), z.string().trim().min(1)]).optional(),
 				headingLevel: z.number().int().min(1).max(MAX_HEADING_LEVEL).optional(),
 				helpFlag: z.string().optional(),
-				parser: z.enum(['auto', 'commander', 'meow', 'none', 'yargs']).optional(),
+				parser: z
+					.enum(['auto', 'commander', 'meow', 'none', 'swift-argument-parser', 'yargs'])
+					.optional(),
 				subcommand: z.string().optional(),
 			})
 			.strict()

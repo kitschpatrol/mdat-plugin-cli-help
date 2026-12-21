@@ -1,0 +1,11 @@
+OVERVIEW: Start a server
+
+USAGE: test-cli serve [<port>]
+
+ARGUMENTS:
+  <port>                  Port to listen on (default: 3000)
+
+OPTIONS:
+  --version               Show the version.
+  -h, --help              Show help information.
+

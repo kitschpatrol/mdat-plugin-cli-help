@@ -1,0 +1,31 @@
+OVERVIEW: Export photos for given identifiers to a destination directory
+
+USAGE: aphex export [<options>] <identifiers> ...
+
+ARGUMENTS:
+  <identifiers>           Photo or album identifiers (UUIDs, filenames, album names, or photo paths)
+
+OPTIONS:
+  -c, --case-sensitive    Case sensitive matching
+  -o, --originals         Always export original files (ignoring edits)
+  -d, --destination <destination>
+                          Destination directory for exported photos (defaults to current directory)
+  -f, --format <format>   Re-render photos with their edits at full quality and save them in this format, like File > Export in Photos.app (values: jpeg, png, tiff, heic)
+        Without this option the image file already stored in the library is copied as is, which for edited photos is a compressed JPEG or HEIC. Rendering uses private Photos APIs.
+  --quality <quality>     JPEG quality from 0 to 1 (requires --format jpeg)
+  --bit-depth <bit-depth> Bits per channel, 8 or 16 (requires --format tiff)
+  --color-profile <color-profile>
+                          Color profile of rendered photos (requires --format) (values: original, most-compatible, display-p3, srgb, adobe-rgb)
+  --max-width <max-width> Scale rendered photos down to fit this width in pixels (requires --format)
+  --max-height <max-height>
+                          Scale rendered photos down to fit this height in pixels (requires --format)
+  --include-metadata      Write the title, caption, and keywords to rendered photos (requires --format)
+  --include-location      Keep location metadata in rendered photos (requires --format)
+  --preserve-alpha        Keep the transparency of rendered photos (requires --format png or tiff)
+        Photos.app flattens transparent photos onto white when it exports them. This renders such photos twice, so it is slower.
+  --background <background>
+                          Flatten the transparency of rendered photos onto this color instead of white, as six hexadecimal digits like ff8800 (requires --format)
+        The color goes underneath after the edits are applied, so it comes out exactly as given. This renders such photos twice, so it is slower.
+  --version               Show the version.
+  -h, --help              Show help information.
+

@@ -1,0 +1,16 @@
+Kitchen Sink Industries
+(c) 2026, all rights reserved
+
+OVERVIEW: Remove build products.
+
+USAGE: kitchen-sink clean [--all]
+       kitchen-sink clean <paths> ...
+
+ARGUMENTS:
+  <paths>                 Specific paths to remove.
+
+OPTIONS:
+  --all                   Remove everything, including caches.
+  --version               Show the version.
+  -h, -?, --help          Show help information.
+

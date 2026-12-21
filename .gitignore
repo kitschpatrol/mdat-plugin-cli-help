@@ -26,3 +26,8 @@ skills-lock.json
 vendor/
 
 # Customizations
+
+# Swift Argument Parser fixture builds
+.build/
+.swiftpm/
+Package.resolved

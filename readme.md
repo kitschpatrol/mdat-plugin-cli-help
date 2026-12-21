@@ -26,7 +26,7 @@ This plugin automatically transforms a CLI command's `--help` output into nicely
 
 The rule also recursively calls `--help` on any subcommands found for inclusion in the output.
 
-Currently, the rule can parse help output in the format provided by [Commander](https://github.com/tj/commander.js)-, [Yargs](https://yargs.js.org)-, and [Meow](https://github.com/sindresorhus/meow)-based tools. If parsing fails, the rule will fall back to show the raw help output in a regular code block instead.
+Currently, the rule can parse help output in the format provided by [Commander](https://github.com/tj/commander.js)-, [Yargs](https://yargs.js.org)-, and [Meow](https://github.com/sindresorhus/meow)-based tools, and by Swift tools built with [Swift Argument Parser](https://github.com/apple/swift-argument-parser). If parsing fails, the rule will fall back to show the raw help output in a regular code block instead.
 
 ## Getting started
 
@@ -124,7 +124,7 @@ By default, the rule detects the help output format by trying each supported par
 <!-- cli-help({ command: "mdat", parser: "yargs" }) -->
 ```
 
-Valid values are `"auto"` (the default), `"commander"`, `"yargs"`, `"meow"`, and `"none"`. Naming a specific parser tries only that parser, and falls back to the raw help output in a code block (with a warning) if it doesn't match. `"none"` skips parsing entirely and always embeds the raw help output, which also means no subcommands are discovered for recursion.
+Valid values are `"auto"` (the default), `"commander"`, `"swift-argument-parser"`, `"yargs"`, `"meow"`, and `"none"`. Naming a specific parser tries only that parser, and falls back to the raw help output in a code block (with a warning) if it doesn't match. `"none"` skips parsing entirely and always embeds the raw help output, which also means no subcommands are discovered for recursion.
 
 The rule emits its own `#### Commands` section heading, with command and subcommand headings one level below it. The default level suits placement under a level-three "CLI" section, as in mdat's readme template:
 
@@ -196,6 +196,26 @@ The parser handles line-wrapped output by unwrapping continuation lines before p
 
 Should be fully supported or nearly so.
 
+#### [Swift Argument Parser](https://github.com/apple/swift-argument-parser)
+
+Fully supported, including options, flags, arguments (positionals), subcommands, values, and defaults. Swift Argument Parser doesn't print types, so the tables don't include them.
+
+Specifically, the parser handles:
+
+- Subcommand aliases, default subcommands, grouped subcommands, and titled option groups. The rule recurses into subcommands with `<command> <subcommand> --help`. Swift Argument Parser doesn't list hidden subcommands, or the `help` subcommand it adds, so they aren't documented.
+- Flag inversions like `--color/--no-color`, enumerable flags like `--fast/--best`, options with several names, and single-dash long names.
+- Values and defaults like `(values: json, yaml; default: json)`. An optional value's `(default as flag: ...)` stays in its description, since it only applies when the option is passed without a value, and so do a positional argument's values.
+- Argument discussions, including enumerated value descriptions, which are added to the description on separate lines. Command discussions are added as paragraphs after the command's abstract.
+- Whether each argument is required, which Swift Argument Parser only shows in the usage line.
+- Custom usage strings, including multi-line ones.
+- Help banners, which are skipped.
+
+Swift Argument Parser wraps its help output to the terminal, or to 80 columns when its output is piped to another program, as it is when the rule runs it. The parser unwraps these lines, and gives the same result at any width.
+
+Headings use the command name from the usage line, which comes from the command's configuration rather than the name of the executable.
+
+Help output without a usage line, or with a custom usage string that doesn't start with the command name, can't be parsed and falls back to the raw help output.
+
 ## Development notes
 
 Parsing arbitrary `--help` output is a bit tricky.
@@ -203,6 +223,8 @@ Parsing arbitrary `--help` output is a bit tricky.
 You're right to think that an LLM could make quick work of this kind of "fuzzy text to structured data" transcription. However, when this tool was originally developed in 2024, testing a language model approach yielded sub-par results, so I pursued a traditional lexer/parser approach instead. There is also the logistical overhead of providing a smart-enough model both locally and in CI, where this tool frequently runs; it's technically feasible, but unpleasant. While the current hand-tuned parsers are admittedly a brittle tangle, future versions may revisit the LLM approach.
 
 In terms of prior art, the [jc](https://github.com/kellyjonbrazil/jc) project stands out as a heroic collection of CLI-tool output parsers, but does not currently implement help output parsing. It might be interesting to try to contribute mdat's help parsing implementations to jc.
+
+The Swift Argument Parser test fixtures are captured from the CLIs in [`test/assets/fixtures/swift`](test/assets/fixtures/swift) by its `capture.sh` script, which requires a Swift toolchain. The tests replay the captured output, so they don't.
 
 Currently, the parser implementation lives in this repository because I really only use it in the context of my CLI tool readme files. In theory, it really belongs in a separate package.
 

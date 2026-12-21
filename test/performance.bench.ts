@@ -160,6 +160,44 @@ function generateMeowHelp(optionCount: number): string {
 	return lines.join('\n')
 }
 
+/**
+ * Generate a Swift Argument Parser-style help string with `n` options and `m`
+ * commands.
+ */
+function generateSwiftArgumentParserHelp(optionCount: number, commandCount: number): string {
+	const labelWidth = 24
+	const lines: string[] = [
+		'OVERVIEW: A synthetic CLI for benchmarking.',
+		'',
+		`USAGE: synth-cli [<options>]${commandCount > 0 ? ' <subcommand>' : ''}`,
+		'',
+		'OPTIONS:',
+	]
+
+	for (let i = 0; i < optionCount; i++) {
+		const flagName = `option-${i.toString().padStart(3, '0')}`
+		lines.push(
+			`  ${`--${flagName} <value>`.padEnd(labelWidth)}Description for ${flagName}. (default: value-${i})`,
+		)
+	}
+
+	lines.push(
+		`  ${'--version'.padEnd(labelWidth)}Show the version.`,
+		`  ${'-h, --help'.padEnd(labelWidth)}Show help information.`,
+	)
+
+	if (commandCount > 0) {
+		lines.push('', 'SUBCOMMANDS:')
+		for (let i = 0; i < commandCount; i++) {
+			lines.push(`  ${`cmd-${i}`.padEnd(labelWidth)}Run command number ${i}.`)
+		}
+
+		lines.push('', "  See 'synth-cli help <subcommand>' for detailed help.")
+	}
+
+	return lines.join('\n')
+}
+
 const syntheticSmall = generateYargsHelp(10, 3)
 const syntheticMedium = generateYargsHelp(50, 10)
 const syntheticLarge = generateYargsHelp(200, 30)
@@ -183,6 +221,14 @@ const meowLarge = generateMeowHelp(200)
 const meowSmallObject = helpStringToObject(meowSmall)!
 const meowMediumObject = helpStringToObject(meowMedium)!
 const meowLargeObject = helpStringToObject(meowLarge)!
+
+const swiftSmall = generateSwiftArgumentParserHelp(10, 3)
+const swiftMedium = generateSwiftArgumentParserHelp(50, 10)
+const swiftLarge = generateSwiftArgumentParserHelp(200, 30)
+
+const swiftSmallObject = helpStringToObject(swiftSmall)!
+const swiftMediumObject = helpStringToObject(swiftMedium)!
+const swiftLargeObject = helpStringToObject(swiftLarge)!
 
 // ---------------------------------------------------------------------------
 // Benchmarks — parsing (helpStringToObject)
@@ -238,6 +284,20 @@ describe('parse: synthetic meow (scaling)', () => {
 	})
 })
 
+describe('parse: synthetic swift argument parser (scaling)', () => {
+	bench('helpStringToObject [swift-argument-parser] — 10 opts, 3 cmds', () => {
+		helpStringToObject(swiftSmall)
+	})
+
+	bench('helpStringToObject [swift-argument-parser] — 50 opts, 10 cmds', () => {
+		helpStringToObject(swiftMedium)
+	})
+
+	bench('helpStringToObject [swift-argument-parser] — 200 opts, 30 cmds', () => {
+		helpStringToObject(swiftLarge)
+	})
+})
+
 // ---------------------------------------------------------------------------
 // Benchmarks — markdown generation (helpObjectToMarkdown)
 // ---------------------------------------------------------------------------
@@ -289,6 +349,20 @@ describe('markdown: synthetic meow (scaling)', () => {
 
 	bench('helpObjectToMarkdown [meow] — 200 opts', () => {
 		helpObjectToMarkdown(meowLargeObject)
+	})
+})
+
+describe('markdown: synthetic swift argument parser (scaling)', () => {
+	bench('helpObjectToMarkdown [swift-argument-parser] — 10 opts, 3 cmds', () => {
+		helpObjectToMarkdown(swiftSmallObject)
+	})
+
+	bench('helpObjectToMarkdown [swift-argument-parser] — 50 opts, 10 cmds', () => {
+		helpObjectToMarkdown(swiftMediumObject)
+	})
+
+	bench('helpObjectToMarkdown [swift-argument-parser] — 200 opts, 30 cmds', () => {
+		helpObjectToMarkdown(swiftLargeObject)
 	})
 })
 
@@ -370,6 +444,29 @@ describe('full pipeline: synthetic meow (scaling)', () => {
 
 	bench('parse + markdown [meow] — 200 opts', () => {
 		const object = helpStringToObject(meowLarge)
+		if (object) {
+			helpObjectToMarkdown(object)
+		}
+	})
+})
+
+describe('full pipeline: synthetic swift argument parser (scaling)', () => {
+	bench('parse + markdown [swift-argument-parser] — 10 opts, 3 cmds', () => {
+		const object = helpStringToObject(swiftSmall)
+		if (object) {
+			helpObjectToMarkdown(object)
+		}
+	})
+
+	bench('parse + markdown [swift-argument-parser] — 50 opts, 10 cmds', () => {
+		const object = helpStringToObject(swiftMedium)
+		if (object) {
+			helpObjectToMarkdown(object)
+		}
+	})
+
+	bench('parse + markdown [swift-argument-parser] — 200 opts, 30 cmds', () => {
+		const object = helpStringToObject(swiftLarge)
 		if (object) {
 			helpObjectToMarkdown(object)
 		}

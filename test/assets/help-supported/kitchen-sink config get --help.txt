@@ -1,0 +1,14 @@
+Kitchen Sink Industries
+(c) 2026, all rights reserved
+
+OVERVIEW: Print a configuration value.
+
+USAGE: kitchen-sink config get <key>
+
+ARGUMENTS:
+  <key>                   The configuration key.
+
+OPTIONS:
+  --version               Show the version.
+  -h, -?, --help          Show help information.
+

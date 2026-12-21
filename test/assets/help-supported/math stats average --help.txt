@@ -1,0 +1,13 @@
+OVERVIEW: Print the average of the values.
+
+USAGE: math stats average [--kind <kind>] [<values> ...]
+
+ARGUMENTS:
+  <values>                A group of floating-point values to operate on.
+
+OPTIONS:
+  --kind <kind>           The kind of average to provide. (values: mean,
+                          median, mode; default: mean)
+  --version               Show the version.
+  -h, --help              Show help information.
+

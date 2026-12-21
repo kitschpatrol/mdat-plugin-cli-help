@@ -200,6 +200,84 @@ exports[`cross-framework normalization > should parse meow fixture help output 1
 }
 `;
 
+exports[`cross-framework normalization > should parse swift argument parser fixture help output 1`] = `
+{
+  "arguments": [
+    "[--name <name>]",
+    "[--verbose]",
+    "<subcommand>",
+  ],
+  "commandName": "test-cli",
+  "commands": [
+    {
+      "aliases": undefined,
+      "commandName": "greet",
+      "default": undefined,
+      "description": "Greet someone by name",
+      "parentCommandName": "test-cli",
+    },
+    {
+      "aliases": undefined,
+      "commandName": "serve",
+      "default": undefined,
+      "description": "Start a server",
+      "parentCommandName": "test-cli",
+    },
+  ],
+  "description": "A test CLI for normalization verification.",
+  "options": [
+    {
+      "aliases": [
+        "-n",
+      ],
+      "arguments": [
+        "<name>",
+      ],
+      "choices": undefined,
+      "defaultValue": "world",
+      "description": "Name to greet",
+      "flags": [
+        "--name",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Enable verbose output",
+      "flags": [
+        "--verbose",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show the version.",
+      "flags": [
+        "--version",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": undefined,
+  "subcommandName": undefined,
+}
+`;
+
 exports[`cross-framework normalization > should parse yargs fixture help output 1`] = `
 {
   "arguments": [
@@ -307,6 +385,78 @@ exports[`cross-framework normalization > should parse yargs fixture help output 
   "positionals": undefined,
   "subcommandName": undefined,
 }
+`;
+
+exports[`swift argument parser recursive subcommand help > should recursively resolve swift argument parser subcommand help output 1`] = `
+"##### Command: \`test-cli\`
+
+A test CLI for normalization verification.
+
+This section lists top-level commands for \`test-cli\`.
+
+Usage:
+
+\`\`\`txt
+test-cli [--name <name>] [--verbose] <subcommand>
+\`\`\`
+
+| Command | Description |
+| --- | --- |
+| \`greet\` | Greet someone by name |
+| \`serve\` | Start a server |
+
+
+| Option | Argument | Description | Default |
+| --- | --- | --- | --- |
+| \`--name\`<br>\`-n\` | \`<name>\` | Name to greet | \`world\` |
+| \`--verbose\` |  | Enable verbose output |  |
+| \`--version\` |  | Show the version. |  |
+| \`--help\`<br>\`-h\` |  | Show help information. |  |
+
+
+_See the sections below for more information on each subcommand._
+
+##### Subcommand: \`test-cli greet\`
+
+Greet someone by name
+
+Usage:
+
+\`\`\`txt
+test-cli greet <name>
+\`\`\`
+
+| Positional Argument | Description |
+| --- | --- |
+| \`name\` | Name of the person to greet _(Required.)_ |
+
+
+| Option | Description |
+| --- | --- |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\` | Show help information. |
+
+
+##### Subcommand: \`test-cli serve\`
+
+Start a server
+
+Usage:
+
+\`\`\`txt
+test-cli serve [<port>]
+\`\`\`
+
+| Positional Argument | Description | Default |
+| --- | --- | --- |
+| \`port\` | Port to listen on _(Optional.)_ | \`3000\` |
+
+
+| Option | Description |
+| --- | --- |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\` | Show help information. |
+"
 `;
 
 exports[`yargs wrapped output > should parse heavily wrapped yargs help output 1`] = `

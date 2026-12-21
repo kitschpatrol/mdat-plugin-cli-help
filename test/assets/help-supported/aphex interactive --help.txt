@@ -1,0 +1,8 @@
+OVERVIEW: Start an interactive session that accepts commands from stdin
+
+USAGE: aphex interactive
+
+OPTIONS:
+  --version               Show the version.
+  -h, --help              Show help information.
+

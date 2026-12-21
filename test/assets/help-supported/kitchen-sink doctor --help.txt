@@ -1,0 +1,11 @@
+Kitchen Sink Industries
+(c) 2026, all rights reserved
+
+OVERVIEW: Diagnose problems with the environment.
+
+USAGE: kitchen-sink doctor
+
+OPTIONS:
+  --version               Show the version.
+  -h, -?, --help          Show help information.
+

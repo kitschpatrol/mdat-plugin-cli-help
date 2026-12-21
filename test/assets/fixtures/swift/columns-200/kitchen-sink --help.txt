@@ -1,0 +1,29 @@
+Kitchen Sink Industries
+(c) 2026, all rights reserved
+
+OVERVIEW: Exercise every corner of Swift Argument Parser's help output.
+
+This discussion is intentionally long, so that it wraps across several lines at the default terminal width of eighty columns.
+
+It also has a second paragraph.
+
+USAGE: kitchen-sink [--verbose] [--directory <directory>] <subcommand>
+
+GLOBAL OPTIONS:
+  -v, --verbose           Enable verbose output.
+  -C, --directory, --dir <directory>
+                          Change to this directory before doing anything else.
+
+OPTIONS:
+  --version               Show the version.
+  -h, -?, --help          Show help information.
+
+SUBCOMMANDS:
+  build, b, make (default)
+                          Build the project from the given sources.
+  config                  Read and write configuration values.
+
+MAINTENANCE SUBCOMMANDS:
+  clean, rm               Remove build products.
+
+  See 'kitchen-sink help <subcommand>' for detailed help.

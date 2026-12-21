@@ -1,0 +1,15 @@
+OVERVIEW: A test CLI for normalization verification.
+
+USAGE: test-cli [--name <name>] [--verbose] <subcommand>
+
+OPTIONS:
+  -n, --name <name>       Name to greet (default: world)
+  --verbose               Enable verbose output
+  --version               Show the version.
+  -h, --help              Show help information.
+
+SUBCOMMANDS:
+  greet                   Greet someone by name
+  serve                   Start a server
+
+  See 'test-cli help <subcommand>' for detailed help.

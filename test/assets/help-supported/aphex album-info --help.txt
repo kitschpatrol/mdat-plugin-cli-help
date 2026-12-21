@@ -1,0 +1,15 @@
+OVERVIEW: Get album information for given identifiers (UUID, album name, or
+album path)
+
+USAGE: aphex album-info [--case-sensitive] [<identifiers> ...]
+
+ARGUMENTS:
+  <identifiers>           Album identifiers (UUIDs, album names, or album
+                          paths). If no identifiers are provided, returns all
+                          albums in the library.
+
+OPTIONS:
+  -c, --case-sensitive    Case sensitive matching
+  --version               Show the version.
+  -h, --help              Show help information.
+

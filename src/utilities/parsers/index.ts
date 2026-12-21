@@ -1,8 +1,10 @@
 import { helpStringToObject as helpStringToObjectCommander } from './commander'
 import { helpStringToObject as helpStringToObjectMeow } from './meow'
+import { helpStringToObject as helpStringToObjectSwiftArgumentParser } from './swift-argument-parser'
 import { helpStringToObject as helpStringToObjectYargs } from './yargs'
 
 export type Command = {
+	aliases?: string[]
 	arguments?: string[]
 	commandName?: string
 	default?: boolean
@@ -39,11 +41,13 @@ export type ProgramInfo = {
 }
 
 // Commander first since it has a strict "Usage:" prefix check that prevents false positives.
-// Yargs second since it's the most common format.
+// Swift Argument Parser second since it has a similarly strict "USAGE:" prefix check.
+// Yargs third since it's the most common format.
 // Meow last since it has the simplest grammar.
 /* eslint-disable perfectionist/sort-objects */
 const parsers = {
 	commander: helpStringToObjectCommander,
+	'swift-argument-parser': helpStringToObjectSwiftArgumentParser,
 	yargs: helpStringToObjectYargs,
 	meow: helpStringToObjectMeow,
 }
