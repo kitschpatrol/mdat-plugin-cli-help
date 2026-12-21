@@ -1,0 +1,26 @@
+OVERVIEW: A utility demonstrating defaultAsFlag options.
+
+This command shows how defaultAsFlag options can work both as flags
+and as options with values.
+
+USAGE: default-as-flag [--string-flag [<string-flag>]] [--number-flag [<number-flag>]] [--bool-flag [<bool-flag>]] [--transform-flag [<transform-flag>]] [--regular <regular>] [<additional-args> ...]
+
+ARGUMENTS:
+  <additional-args>
+
+OPTIONS:
+  --string-flag [<string-flag>]
+                          A string option with defaultAsFlag. (default as flag:
+                          default)
+  --number-flag [<number-flag>]
+                          An integer option with defaultAsFlag. (default as
+                          flag: 42)
+  --bool-flag [<bool-flag>]
+                          A boolean option with defaultAsFlag. (default as
+                          flag: true)
+  --transform-flag [<transform-flag>]
+                          A string option with transform and defaultAsFlag.
+                          (default as flag: transformed)
+  -r, --regular <regular> A regular option for comparison.
+  -h, --help              Show help information.
+

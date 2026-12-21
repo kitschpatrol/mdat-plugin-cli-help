@@ -172,6 +172,503 @@ foo <input>
 "
 `;
 
+exports[`cli help object to markdown > should convert a help object or "aphex --help" to valid markdown 1`] = `
+"##### Command: \`aphex\`
+
+Query and export images and albums from your macOS Photos.app library
+
+This section lists top-level commands for \`aphex\`.
+
+Usage:
+
+\`\`\`txt
+aphex <subcommand>
+\`\`\`
+
+| Command | Description |
+| --- | --- |
+| \`album-info\` | Get album information for given identifiers (UUID, album name, or album path) |
+| \`photo-info\` | Get photo asset information for given identifiers (UUID, file name, image title, album name, or photo path) |
+| \`export\` | Export photos for given identifiers to a destination directory |
+| \`interactive\` | Start an interactive session that accepts commands from stdin |
+
+
+| Option | Description |
+| --- | --- |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\` | Show help information. |
+
+
+_See the sections below for more information on each subcommand._"
+`;
+
+exports[`cli help object to markdown > should convert a help object or "aphex album-info --help" to valid markdown 1`] = `
+"##### Subcommand: \`aphex album-info\`
+
+Get album information for given identifiers (UUID, album name, or album path)
+
+Usage:
+
+\`\`\`txt
+aphex album-info [--case-sensitive] [<identifiers> ...]
+\`\`\`
+
+| Positional Argument | Description |
+| --- | --- |
+| \`identifiers\` | Album identifiers (UUIDs, album names, or album paths). If no identifiers are provided, returns all albums in the library. _(Optional.)_ |
+
+
+| Option | Description |
+| --- | --- |
+| \`--case-sensitive\`<br>\`-c\` | Case sensitive matching |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\` | Show help information. |
+"
+`;
+
+exports[`cli help object to markdown > should convert a help object or "aphex export --help" to valid markdown 1`] = `
+"##### Subcommand: \`aphex export\`
+
+Export photos for given identifiers to a destination directory
+
+Usage:
+
+\`\`\`txt
+aphex export [<options>] <identifiers> ...
+\`\`\`
+
+| Positional Argument | Description |
+| --- | --- |
+| \`identifiers\` | Photo or album identifiers (UUIDs, filenames, album names, or photo paths) _(Required.)_ |
+
+
+| Option | Argument | Description | Type |
+| --- | --- | --- | --- |
+| \`--case-sensitive\`<br>\`-c\` |  | Case sensitive matching |  |
+| \`--originals\`<br>\`-o\` |  | Always export original files (ignoring edits) |  |
+| \`--destination\`<br>\`-d\` | \`<destination>\` | Destination directory for exported photos (defaults to current directory) |  |
+| \`--format\`<br>\`-f\` | \`<format>\` | Re-render photos with their edits at full quality and save them in this format, like File > Export in Photos.app<br>Without this option the image file already stored in the library is copied as is, which for edited photos is a compressed JPEG or HEIC. Rendering uses private Photos APIs. | \`jpeg\` \`png\` \`tiff\` \`heic\` |
+| \`--quality\` | \`<quality>\` | JPEG quality from 0 to 1 (requires --format jpeg) |  |
+| \`--bit-depth\` | \`<bit-depth>\` | Bits per channel, 8 or 16 (requires --format tiff) |  |
+| \`--color-profile\` | \`<color-profile>\` | Color profile of rendered photos (requires --format) | \`original\` \`most-compatible\` \`display-p3\` \`srgb\` \`adobe-rgb\` |
+| \`--max-width\` | \`<max-width>\` | Scale rendered photos down to fit this width in pixels (requires --format) |  |
+| \`--max-height\` | \`<max-height>\` | Scale rendered photos down to fit this height in pixels (requires --format) |  |
+| \`--include-metadata\` |  | Write the title, caption, and keywords to rendered photos (requires --format) |  |
+| \`--include-location\` |  | Keep location metadata in rendered photos (requires --format) |  |
+| \`--preserve-alpha\` |  | Keep the transparency of rendered photos (requires --format png or tiff)<br>Photos.app flattens transparent photos onto white when it exports them. This renders such photos twice, so it is slower. |  |
+| \`--background\` | \`<background>\` | Flatten the transparency of rendered photos onto this color instead of white, as six hexadecimal digits like ff8800 (requires --format)<br>The color goes underneath after the edits are applied, so it comes out exactly as given. This renders such photos twice, so it is slower. |  |
+| \`--version\` |  | Show the version. |  |
+| \`--help\`<br>\`-h\` |  | Show help information. |  |
+"
+`;
+
+exports[`cli help object to markdown > should convert a help object or "aphex interactive --help" to valid markdown 1`] = `
+"##### Subcommand: \`aphex interactive\`
+
+Start an interactive session that accepts commands from stdin
+
+Usage:
+
+\`\`\`txt
+aphex interactive
+\`\`\`
+
+| Option | Description |
+| --- | --- |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\` | Show help information. |
+"
+`;
+
+exports[`cli help object to markdown > should convert a help object or "aphex photo-info --help" to valid markdown 1`] = `
+"##### Subcommand: \`aphex photo-info\`
+
+Get photo asset information for given identifiers (UUID, file name, image title, album name, or photo path)
+
+Usage:
+
+\`\`\`txt
+aphex photo-info [--case-sensitive] [<identifiers> ...]
+\`\`\`
+
+| Positional Argument | Description |
+| --- | --- |
+| \`identifiers\` | Photo or album identifiers (UUIDs, file names, album names, image titles, or photo paths). If no identifiers are provided, returns all photos in the library. _(Optional.)_ |
+
+
+| Option | Description |
+| --- | --- |
+| \`--case-sensitive\`<br>\`-c\` | Case sensitive matching |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\` | Show help information. |
+"
+`;
+
+exports[`cli help object to markdown > should convert a help object or "color --help" to valid markdown 1`] = `
+"##### Command: \`color\`
+
+
+
+Usage:
+
+\`\`\`txt
+color --fav <fav> [--second <second>]
+\`\`\`
+
+| Option | Argument | Description | Type |
+| --- | --- | --- | --- |
+| \`--fav\` | \`<fav>\` | Your favorite color.<br>\`red\`: A red color.<br>\`blue\`: A blue color.<br>\`yellow\`: A yellow color. | \`red\` \`blue\` \`yellow\` |
+| \`--second\` | \`<second>\` | Your second favorite color.<br>This is optional.<br>\`red\`: A red color.<br>\`blue\`: A blue color.<br>\`yellow\`: A yellow color. | \`red\` \`blue\` \`yellow\` |
+| \`--help\`<br>\`-h\` |  | Show help information. |  |
+"
+`;
+
+exports[`cli help object to markdown > should convert a help object or "default-as-flag --help" to valid markdown 1`] = `
+"##### Command: \`default-as-flag\`
+
+A utility demonstrating defaultAsFlag options.
+
+This command shows how defaultAsFlag options can work both as flags and as options with values.
+
+Usage:
+
+\`\`\`txt
+default-as-flag [--string-flag [<string-flag>]] [--number-flag [<number-flag>]] [--bool-flag [<bool-flag>]] [--transform-flag [<transform-flag>]] [--regular <regular>] [<additional-args> ...]
+\`\`\`
+
+| Positional Argument | Description |
+| --- | --- |
+| \`additional-args\` |  _(Optional.)_ |
+
+
+| Option | Argument | Description |
+| --- | --- | --- |
+| \`--string-flag\` | \`[<string-flag>]\` | A string option with defaultAsFlag. (default as flag: default) |
+| \`--number-flag\` | \`[<number-flag>]\` | An integer option with defaultAsFlag. (default as flag: 42) |
+| \`--bool-flag\` | \`[<bool-flag>]\` | A boolean option with defaultAsFlag. (default as flag: true) |
+| \`--transform-flag\` | \`[<transform-flag>]\` | A string option with transform and defaultAsFlag. (default as flag: transformed) |
+| \`--regular\`<br>\`-r\` | \`<regular>\` | A regular option for comparison. |
+| \`--help\`<br>\`-h\` |  | Show help information. |
+"
+`;
+
+exports[`cli help object to markdown > should convert a help object or "kitchen-sink --help" to valid markdown 1`] = `
+"##### Command: \`kitchen-sink\`
+
+Exercise every corner of Swift Argument Parser's help output.
+
+This discussion is intentionally long, so that it wraps across several lines at the default terminal width of eighty columns.
+
+It also has a second paragraph.
+
+This section lists top-level commands for \`kitchen-sink\`.
+
+If no command is provided, \`kitchen-sink build\` is run by default.
+
+Usage:
+
+\`\`\`txt
+kitchen-sink [--verbose] [--directory <directory>] <subcommand>
+\`\`\`
+
+| Command | Description |
+| --- | --- |
+| \`build\`<br>\`b\`<br>\`make\` | Build the project from the given sources. _(Default command.)_ |
+| \`config\` | Read and write configuration values. |
+| \`clean\`<br>\`rm\` | Remove build products. |
+
+
+_See the sections below for more information on each subcommand._"
+`;
+
+exports[`cli help object to markdown > should convert a help object or "kitchen-sink build --help" to valid markdown 1`] = `
+"##### Subcommand: \`kitchen-sink build\`
+
+Build the project from the given sources.
+
+Usage:
+
+\`\`\`txt
+kitchen-sink build [<options>] [<target>] <sources> ...
+\`\`\`
+
+| Positional Argument | Description | Default |
+| --- | --- | --- |
+| \`target\` | Name of the build target. _(Optional.)_ | \`debug\` |
+| \`sources\` | Source files to compile. _(Required.)_ |  |
+
+
+| Option | Argument | Description | Type | Default |
+| --- | --- | --- | --- | --- |
+| \`--verbose\`<br>\`-v\` |  | Enable verbose output. |  |  |
+| \`--directory\`<br>\`--dir\`<br>\`-C\` | \`<directory>\` | Change to this directory before doing anything else. |  |  |
+| \`--format\` | \`<format>\` | Format of the build report. | \`json\` \`yaml\` \`text\` | \`text\` |
+| \`--configuration-file-path\` | \`<configuration-file-path>\` | Path to a configuration file that overrides the defaults. |  |  |
+| \`--color\`<br>\`--no-color\` |  | Colorize the output. |  | \`--color\` |
+| \`--fast\`<br>\`--balanced\`<br>\`--best\` |  | How hard to compress the build products. |  | \`--balanced\` |
+| \`--tag\` | \`<tag>\` | Tag to apply to the build. Repeat to add more than one. |  |  |
+| \`--jobs\` | \`[<jobs>]\` | Number of parallel jobs to run. (default as flag: auto) |  |  |
+| \`-dry-run\` |  | Print what would happen without doing anything. |  |  |
+| \`--level\` | \`<level>\` | Optimization level.<br>\`low\`: Spend as little time as possible.<br>\`medium\`: A balance of speed and size.<br>\`high\`: Spend as much time as it takes to produce the smallest possible output. | \`low\` \`medium\` \`high\` | \`medium\` |
+| \`--message\` | \`<message>\` | Message to embed in the build. |  | built with care |
+| \`--timeout\` | \`<timeout>\` | Seconds to wait before giving up.<br>Use zero to wait forever.<br>Waiting forever is not recommended. |  | \`30\` |
+| \`--version\` |  | Show the version. |  |  |
+| \`--help\`<br>\`-h\`<br>\`-?\` |  | Show help information. |  |  |
+"
+`;
+
+exports[`cli help object to markdown > should convert a help object or "kitchen-sink clean --help" to valid markdown 1`] = `
+"##### Subcommand: \`kitchen-sink clean\`
+
+Remove build products.
+
+Usage:
+
+\`\`\`txt
+kitchen-sink clean [--all]
+kitchen-sink clean <paths> ...
+\`\`\`
+
+| Positional Argument | Description |
+| --- | --- |
+| \`paths\` | Specific paths to remove. _(Optional.)_ |
+
+
+| Option | Description |
+| --- | --- |
+| \`--all\` | Remove everything, including caches. |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\`<br>\`-?\` | Show help information. |
+"
+`;
+
+exports[`cli help object to markdown > should convert a help object or "kitchen-sink config --help" to valid markdown 1`] = `
+"##### Subcommand: \`kitchen-sink config\`
+
+Read and write configuration values.
+
+This section lists top-level commands for \`kitchen-sink config\`.
+
+Usage:
+
+\`\`\`txt
+kitchen-sink config <subcommand>
+\`\`\`
+
+| Command | Description |
+| --- | --- |
+| \`get\` | Print a configuration value. |
+| \`set\` | Set a configuration value. |
+
+
+| Option | Description |
+| --- | --- |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\`<br>\`-?\` | Show help information. |
+
+
+_See the sections below for more information on each subcommand._"
+`;
+
+exports[`cli help object to markdown > should convert a help object or "kitchen-sink config get --help" to valid markdown 1`] = `
+"##### Subcommand: \`kitchen-sink config get\`
+
+Print a configuration value.
+
+Usage:
+
+\`\`\`txt
+kitchen-sink config get <key>
+\`\`\`
+
+| Positional Argument | Description |
+| --- | --- |
+| \`key\` | The configuration key. _(Required.)_ |
+
+
+| Option | Description |
+| --- | --- |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\`<br>\`-?\` | Show help information. |
+"
+`;
+
+exports[`cli help object to markdown > should convert a help object or "kitchen-sink config set --help" to valid markdown 1`] = `
+"##### Subcommand: \`kitchen-sink config set\`
+
+Set a configuration value.
+
+Usage:
+
+\`\`\`txt
+kitchen-sink config set [--global] <key> <value>
+\`\`\`
+
+| Positional Argument | Description |
+| --- | --- |
+| \`key\` | The configuration key. _(Required.)_ |
+| \`value\` | The new value. _(Required.)_ |
+
+
+| Option | Description |
+| --- | --- |
+| \`--global\`<br>\`-g\` | Write to the global configuration file instead of the local one. |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\`<br>\`-?\` | Show help information. |
+"
+`;
+
+exports[`cli help object to markdown > should convert a help object or "kitchen-sink doctor --help" to valid markdown 1`] = `
+"##### Subcommand: \`kitchen-sink doctor\`
+
+Diagnose problems with the environment.
+
+Usage:
+
+\`\`\`txt
+kitchen-sink doctor
+\`\`\`
+
+| Option | Description |
+| --- | --- |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\`<br>\`-?\` | Show help information. |
+"
+`;
+
+exports[`cli help object to markdown > should convert a help object or "math --help" to valid markdown 1`] = `
+"##### Command: \`math\`
+
+A utility for performing maths.
+
+This section lists top-level commands for \`math\`.
+
+If no command is provided, \`math add\` is run by default.
+
+Usage:
+
+\`\`\`txt
+math <subcommand>
+\`\`\`
+
+| Command | Description |
+| --- | --- |
+| \`add\` | Print the sum of the values. _(Default command.)_ |
+| \`multiply\`<br>\`mul\` | Print the product of the values. |
+| \`stats\` | Calculate descriptive statistics. |
+
+
+_See the sections below for more information on each subcommand._"
+`;
+
+exports[`cli help object to markdown > should convert a help object or "math add --help" to valid markdown 1`] = `
+"##### Subcommand: \`math add\`
+
+Print the sum of the values.
+
+Usage:
+
+\`\`\`txt
+math add [--hex-output] [<values> ...]
+\`\`\`
+
+| Positional Argument | Description |
+| --- | --- |
+| \`values\` | A group of integers to operate on. _(Optional.)_ |
+
+
+| Option | Description |
+| --- | --- |
+| \`--hex-output\`<br>\`-x\` | Use hexadecimal notation for the result. |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\` | Show help information. |
+"
+`;
+
+exports[`cli help object to markdown > should convert a help object or "math stats --help" to valid markdown 1`] = `
+"##### Subcommand: \`math stats\`
+
+Calculate descriptive statistics.
+
+This section lists top-level commands for \`math stats\`.
+
+Usage:
+
+\`\`\`txt
+math stats <subcommand>
+\`\`\`
+
+| Command | Description |
+| --- | --- |
+| \`average\`<br>\`avg\` | Print the average of the values. |
+| \`stdev\` | Print the standard deviation of the values. |
+| \`quantiles\` | Print the quantiles of the values (TBD). |
+
+
+| Option | Description |
+| --- | --- |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\` | Show help information. |
+
+
+_See the sections below for more information on each subcommand._"
+`;
+
+exports[`cli help object to markdown > should convert a help object or "math stats average --help" to valid markdown 1`] = `
+"##### Subcommand: \`math stats average\`
+
+Print the average of the values.
+
+Usage:
+
+\`\`\`txt
+math stats average [--kind <kind>] [<values> ...]
+\`\`\`
+
+| Positional Argument | Description |
+| --- | --- |
+| \`values\` | A group of floating-point values to operate on. _(Optional.)_ |
+
+
+| Option | Argument | Description | Type | Default |
+| --- | --- | --- | --- | --- |
+| \`--kind\` | \`<kind>\` | The kind of average to provide. | \`mean\` \`median\` \`mode\` | \`mean\` |
+| \`--version\` |  | Show the version. |  |  |
+| \`--help\`<br>\`-h\` |  | Show help information. |  |  |
+"
+`;
+
+exports[`cli help object to markdown > should convert a help object or "math stats quantiles --help" to valid markdown 1`] = `
+"##### Subcommand: \`math stats quantiles\`
+
+Print the quantiles of the values (TBD).
+
+Usage:
+
+\`\`\`txt
+math stats quantiles [<one-of-four>] [<custom-arg>] [<custom-deprecated-arg>] [<values> ...] [--file <file>] [--directory <directory>] [--shell <shell>] [--custom <custom>] [--custom-deprecated <custom-deprecated>]
+\`\`\`
+
+| Positional Argument | Description |
+| --- | --- |
+| \`one-of-four\` |  _(Optional.)_ |
+| \`custom-arg\` |  _(Optional.)_ |
+| \`custom-deprecated-arg\` |  _(Optional.)_ |
+| \`values\` | A group of floating-point values to operate on. _(Optional.)_ |
+
+
+| Option | Argument | Description |
+| --- | --- | --- |
+| \`--file\` | \`<file>\` |  |
+| \`--directory\` | \`<directory>\` |  |
+| \`--shell\` | \`<shell>\` |  |
+| \`--custom\` | \`<custom>\` |  |
+| \`--custom-deprecated\` | \`<custom-deprecated>\` |  |
+| \`--version\` |  | Show the version. |
+| \`--help\`<br>\`-h\` |  | Show help information. |
+"
+`;
+
 exports[`cli help object to markdown > should convert a help object or "mdat --help" to valid markdown 1`] = `
 "##### Command: \`mdat\`
 
@@ -330,6 +827,51 @@ prettier-detect <directory>
 "
 `;
 
+exports[`cli help object to markdown > should convert a help object or "repeat --help" to valid markdown 1`] = `
+"##### Command: \`repeat\`
+
+
+
+Usage:
+
+\`\`\`txt
+repeat [--count <count>] [--include-counter] <phrase>
+\`\`\`
+
+| Positional Argument | Description |
+| --- | --- |
+| \`phrase\` | The phrase to repeat. _(Required.)_ |
+
+
+| Option | Argument | Description |
+| --- | --- | --- |
+| \`--count\` | \`<count>\` | How many times to repeat 'phrase'. |
+| \`--include-counter\` |  | Include a counter with each repetition. |
+| \`--help\`<br>\`-h\` |  | Show help information. |
+"
+`;
+
+exports[`cli help object to markdown > should convert a help object or "roll --help" to valid markdown 1`] = `
+"##### Command: \`roll\`
+
+
+
+Usage:
+
+\`\`\`txt
+roll [--times <n>] [--sides <m>] [--seed <seed>] [--verbose]
+\`\`\`
+
+| Option | Argument | Description | Default |
+| --- | --- | --- | --- |
+| \`--times\` | \`<n>\` | Rolls the dice <n> times. | \`1\` |
+| \`--sides\` | \`<m>\` | Rolls an <m>-sided dice.<br>Use this option to override the default value of a six-sided die. | \`6\` |
+| \`--seed\` | \`<seed>\` | A seed to use for repeatable random generation. |  |
+| \`--verbose\`<br>\`-v\` |  | Show all roll results. |  |
+| \`--help\`<br>\`-h\` |  | Show help information. |  |
+"
+`;
+
 exports[`cli help object to markdown > should convert a help object or "shared-config --help" to valid markdown 1`] = `
 "##### Command: \`shared-config\`
 
@@ -385,6 +927,82 @@ snip [options] [command]
 
 
 _See the sections below for more information on each subcommand._"
+`;
+
+exports[`cli help object to markdown > should convert a help object or "test-cli --help" to valid markdown 1`] = `
+"##### Command: \`test-cli\`
+
+A test CLI for normalization verification.
+
+This section lists top-level commands for \`test-cli\`.
+
+Usage:
+
+\`\`\`txt
+test-cli [--name <name>] [--verbose] <subcommand>
+\`\`\`
+
+| Command | Description |
+| --- | --- |
+| \`greet\` | Greet someone by name |
+| \`serve\` | Start a server |
+
+
+| Option | Argument | Description | Default |
+| --- | --- | --- | --- |
+| \`--name\`<br>\`-n\` | \`<name>\` | Name to greet | \`world\` |
+| \`--verbose\` |  | Enable verbose output |  |
+| \`--version\` |  | Show the version. |  |
+| \`--help\`<br>\`-h\` |  | Show help information. |  |
+
+
+_See the sections below for more information on each subcommand._"
+`;
+
+exports[`cli help object to markdown > should convert a help object or "test-cli greet --help" to valid markdown 1`] = `
+"##### Subcommand: \`test-cli greet\`
+
+Greet someone by name
+
+Usage:
+
+\`\`\`txt
+test-cli greet <name>
+\`\`\`
+
+| Positional Argument | Description |
+| --- | --- |
+| \`name\` | Name of the person to greet _(Required.)_ |
+
+
+| Option | Description |
+| --- | --- |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\` | Show help information. |
+"
+`;
+
+exports[`cli help object to markdown > should convert a help object or "test-cli serve --help" to valid markdown 1`] = `
+"##### Subcommand: \`test-cli serve\`
+
+Start a server
+
+Usage:
+
+\`\`\`txt
+test-cli serve [<port>]
+\`\`\`
+
+| Positional Argument | Description | Default |
+| --- | --- | --- |
+| \`port\` | Port to listen on _(Optional.)_ | \`3000\` |
+
+
+| Option | Description |
+| --- | --- |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\` | Show help information. |
+"
 `;
 
 exports[`cli help object to markdown > should convert a help object or "tldraw-cli --help" to valid markdown 1`] = `
@@ -496,6 +1114,1570 @@ yanki [command]
 
 
 _See the sections below for more information on each subcommand._"
+`;
+
+exports[`cli help string to object > should convert "aphex --help" to a valid program info object 1`] = `
+{
+  "arguments": [
+    "<subcommand>",
+  ],
+  "commandName": "aphex",
+  "commands": [
+    {
+      "aliases": undefined,
+      "commandName": "album-info",
+      "default": undefined,
+      "description": "Get album information for given identifiers (UUID, album name, or album path)",
+      "parentCommandName": "aphex",
+    },
+    {
+      "aliases": undefined,
+      "commandName": "photo-info",
+      "default": undefined,
+      "description": "Get photo asset information for given identifiers (UUID, file name, image title, album name, or photo path)",
+      "parentCommandName": "aphex",
+    },
+    {
+      "aliases": undefined,
+      "commandName": "export",
+      "default": undefined,
+      "description": "Export photos for given identifiers to a destination directory",
+      "parentCommandName": "aphex",
+    },
+    {
+      "aliases": undefined,
+      "commandName": "interactive",
+      "default": undefined,
+      "description": "Start an interactive session that accepts commands from stdin",
+      "parentCommandName": "aphex",
+    },
+  ],
+  "description": "Query and export images and albums from your macOS Photos.app library",
+  "options": [
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show the version.",
+      "flags": [
+        "--version",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": undefined,
+  "subcommandName": undefined,
+}
+`;
+
+exports[`cli help string to object > should convert "aphex album-info --help" to a valid program info object 1`] = `
+{
+  "arguments": [
+    "[--case-sensitive]",
+    "[<identifiers> ...]",
+  ],
+  "commandName": "aphex",
+  "commands": undefined,
+  "description": "Get album information for given identifiers (UUID, album name, or album path)",
+  "options": [
+    {
+      "aliases": [
+        "-c",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Case sensitive matching",
+      "flags": [
+        "--case-sensitive",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show the version.",
+      "flags": [
+        "--version",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": [
+    {
+      "arguments": [
+        "identifiers",
+      ],
+      "defaultValue": undefined,
+      "description": "Album identifiers (UUIDs, album names, or album paths). If no identifiers are provided, returns all albums in the library.",
+      "required": false,
+    },
+  ],
+  "subcommandName": "album-info",
+}
+`;
+
+exports[`cli help string to object > should convert "aphex export --help" to a valid program info object 1`] = `
+{
+  "arguments": [
+    "[<options>]",
+    "<identifiers> ...",
+  ],
+  "commandName": "aphex",
+  "commands": undefined,
+  "description": "Export photos for given identifiers to a destination directory",
+  "options": [
+    {
+      "aliases": [
+        "-c",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Case sensitive matching",
+      "flags": [
+        "--case-sensitive",
+      ],
+    },
+    {
+      "aliases": [
+        "-o",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Always export original files (ignoring edits)",
+      "flags": [
+        "--originals",
+      ],
+    },
+    {
+      "aliases": [
+        "-d",
+      ],
+      "arguments": [
+        "<destination>",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Destination directory for exported photos (defaults to current directory)",
+      "flags": [
+        "--destination",
+      ],
+    },
+    {
+      "aliases": [
+        "-f",
+      ],
+      "arguments": [
+        "<format>",
+      ],
+      "choices": [
+        "jpeg",
+        "png",
+        "tiff",
+        "heic",
+      ],
+      "defaultValue": undefined,
+      "description": "Re-render photos with their edits at full quality and save them in this format, like File > Export in Photos.app
+Without this option the image file already stored in the library is copied as is, which for edited photos is a compressed JPEG or HEIC. Rendering uses private Photos APIs.",
+      "flags": [
+        "--format",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<quality>",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "JPEG quality from 0 to 1 (requires --format jpeg)",
+      "flags": [
+        "--quality",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<bit-depth>",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Bits per channel, 8 or 16 (requires --format tiff)",
+      "flags": [
+        "--bit-depth",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<color-profile>",
+      ],
+      "choices": [
+        "original",
+        "most-compatible",
+        "display-p3",
+        "srgb",
+        "adobe-rgb",
+      ],
+      "defaultValue": undefined,
+      "description": "Color profile of rendered photos (requires --format)",
+      "flags": [
+        "--color-profile",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<max-width>",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Scale rendered photos down to fit this width in pixels (requires --format)",
+      "flags": [
+        "--max-width",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<max-height>",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Scale rendered photos down to fit this height in pixels (requires --format)",
+      "flags": [
+        "--max-height",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Write the title, caption, and keywords to rendered photos (requires --format)",
+      "flags": [
+        "--include-metadata",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Keep location metadata in rendered photos (requires --format)",
+      "flags": [
+        "--include-location",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Keep the transparency of rendered photos (requires --format png or tiff)
+Photos.app flattens transparent photos onto white when it exports them. This renders such photos twice, so it is slower.",
+      "flags": [
+        "--preserve-alpha",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<background>",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Flatten the transparency of rendered photos onto this color instead of white, as six hexadecimal digits like ff8800 (requires --format)
+The color goes underneath after the edits are applied, so it comes out exactly as given. This renders such photos twice, so it is slower.",
+      "flags": [
+        "--background",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show the version.",
+      "flags": [
+        "--version",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": [
+    {
+      "arguments": [
+        "identifiers",
+      ],
+      "defaultValue": undefined,
+      "description": "Photo or album identifiers (UUIDs, filenames, album names, or photo paths)",
+      "required": true,
+    },
+  ],
+  "subcommandName": "export",
+}
+`;
+
+exports[`cli help string to object > should convert "aphex interactive --help" to a valid program info object 1`] = `
+{
+  "arguments": undefined,
+  "commandName": "aphex",
+  "commands": undefined,
+  "description": "Start an interactive session that accepts commands from stdin",
+  "options": [
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show the version.",
+      "flags": [
+        "--version",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": undefined,
+  "subcommandName": "interactive",
+}
+`;
+
+exports[`cli help string to object > should convert "aphex photo-info --help" to a valid program info object 1`] = `
+{
+  "arguments": [
+    "[--case-sensitive]",
+    "[<identifiers> ...]",
+  ],
+  "commandName": "aphex",
+  "commands": undefined,
+  "description": "Get photo asset information for given identifiers (UUID, file name, image title, album name, or photo path)",
+  "options": [
+    {
+      "aliases": [
+        "-c",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Case sensitive matching",
+      "flags": [
+        "--case-sensitive",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show the version.",
+      "flags": [
+        "--version",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": [
+    {
+      "arguments": [
+        "identifiers",
+      ],
+      "defaultValue": undefined,
+      "description": "Photo or album identifiers (UUIDs, file names, album names, image titles, or photo paths). If no identifiers are provided, returns all photos in the library.",
+      "required": false,
+    },
+  ],
+  "subcommandName": "photo-info",
+}
+`;
+
+exports[`cli help string to object > should convert "color --help" to a valid program info object 1`] = `
+{
+  "arguments": [
+    "--fav",
+    "<fav>",
+    "[--second <second>]",
+  ],
+  "commandName": "color",
+  "commands": undefined,
+  "description": undefined,
+  "options": [
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<fav>",
+      ],
+      "choices": [
+        "red",
+        "blue",
+        "yellow",
+      ],
+      "defaultValue": undefined,
+      "description": "Your favorite color.
+\`red\`: A red color.
+\`blue\`: A blue color.
+\`yellow\`: A yellow color.",
+      "flags": [
+        "--fav",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<second>",
+      ],
+      "choices": [
+        "red",
+        "blue",
+        "yellow",
+      ],
+      "defaultValue": undefined,
+      "description": "Your second favorite color.
+This is optional.
+\`red\`: A red color.
+\`blue\`: A blue color.
+\`yellow\`: A yellow color.",
+      "flags": [
+        "--second",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": undefined,
+  "subcommandName": undefined,
+}
+`;
+
+exports[`cli help string to object > should convert "default-as-flag --help" to a valid program info object 1`] = `
+{
+  "arguments": [
+    "[--string-flag [<string-flag>]]",
+    "[--number-flag [<number-flag>]]",
+    "[--bool-flag [<bool-flag>]]",
+    "[--transform-flag [<transform-flag>]]",
+    "[--regular <regular>]",
+    "[<additional-args> ...]",
+  ],
+  "commandName": "default-as-flag",
+  "commands": undefined,
+  "description": "A utility demonstrating defaultAsFlag options.
+
+This command shows how defaultAsFlag options can work both as flags and as options with values.",
+  "options": [
+    {
+      "aliases": undefined,
+      "arguments": [
+        "[<string-flag>]",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "A string option with defaultAsFlag. (default as flag: default)",
+      "flags": [
+        "--string-flag",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "[<number-flag>]",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "An integer option with defaultAsFlag. (default as flag: 42)",
+      "flags": [
+        "--number-flag",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "[<bool-flag>]",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "A boolean option with defaultAsFlag. (default as flag: true)",
+      "flags": [
+        "--bool-flag",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "[<transform-flag>]",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "A string option with transform and defaultAsFlag. (default as flag: transformed)",
+      "flags": [
+        "--transform-flag",
+      ],
+    },
+    {
+      "aliases": [
+        "-r",
+      ],
+      "arguments": [
+        "<regular>",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "A regular option for comparison.",
+      "flags": [
+        "--regular",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": [
+    {
+      "arguments": [
+        "additional-args",
+      ],
+      "defaultValue": undefined,
+      "description": undefined,
+      "required": false,
+    },
+  ],
+  "subcommandName": undefined,
+}
+`;
+
+exports[`cli help string to object > should convert "kitchen-sink --help" to a valid program info object 1`] = `
+{
+  "arguments": [
+    "[--verbose]",
+    "[--directory <directory>]",
+    "<subcommand>",
+  ],
+  "commandName": "kitchen-sink",
+  "commands": [
+    {
+      "aliases": [
+        "b",
+        "make",
+      ],
+      "commandName": "build",
+      "default": true,
+      "description": "Build the project from the given sources.",
+      "parentCommandName": "kitchen-sink",
+    },
+    {
+      "aliases": undefined,
+      "commandName": "config",
+      "default": undefined,
+      "description": "Read and write configuration values.",
+      "parentCommandName": "kitchen-sink",
+    },
+    {
+      "aliases": [
+        "rm",
+      ],
+      "commandName": "clean",
+      "default": undefined,
+      "description": "Remove build products.",
+      "parentCommandName": "kitchen-sink",
+    },
+  ],
+  "description": "Exercise every corner of Swift Argument Parser's help output.
+
+This discussion is intentionally long, so that it wraps across several lines at the default terminal width of eighty columns.
+
+It also has a second paragraph.",
+  "options": [
+    {
+      "aliases": [
+        "-v",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Enable verbose output.",
+      "flags": [
+        "--verbose",
+      ],
+    },
+    {
+      "aliases": [
+        "-C",
+      ],
+      "arguments": [
+        "<directory>",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Change to this directory before doing anything else.",
+      "flags": [
+        "--directory",
+        "--dir",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show the version.",
+      "flags": [
+        "--version",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+        "-?",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": undefined,
+  "subcommandName": undefined,
+}
+`;
+
+exports[`cli help string to object > should convert "kitchen-sink build --help" to a valid program info object 1`] = `
+{
+  "arguments": [
+    "[<options>]",
+    "[<target>]",
+    "<sources> ...",
+  ],
+  "commandName": "kitchen-sink",
+  "commands": undefined,
+  "description": "Build the project from the given sources.",
+  "options": [
+    {
+      "aliases": [
+        "-v",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Enable verbose output.",
+      "flags": [
+        "--verbose",
+      ],
+    },
+    {
+      "aliases": [
+        "-C",
+      ],
+      "arguments": [
+        "<directory>",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Change to this directory before doing anything else.",
+      "flags": [
+        "--directory",
+        "--dir",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<format>",
+      ],
+      "choices": [
+        "json",
+        "yaml",
+        "text",
+      ],
+      "defaultValue": "text",
+      "description": "Format of the build report.",
+      "flags": [
+        "--format",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<configuration-file-path>",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Path to a configuration file that overrides the defaults.",
+      "flags": [
+        "--configuration-file-path",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": "--color",
+      "description": "Colorize the output.",
+      "flags": [
+        "--color",
+        "--no-color",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": "--balanced",
+      "description": "How hard to compress the build products.",
+      "flags": [
+        "--fast",
+        "--balanced",
+        "--best",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<tag>",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Tag to apply to the build. Repeat to add more than one.",
+      "flags": [
+        "--tag",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "[<jobs>]",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Number of parallel jobs to run. (default as flag: auto)",
+      "flags": [
+        "--jobs",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Print what would happen without doing anything.",
+      "flags": [
+        "-dry-run",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<level>",
+      ],
+      "choices": [
+        "low",
+        "medium",
+        "high",
+      ],
+      "defaultValue": "medium",
+      "description": "Optimization level.
+\`low\`: Spend as little time as possible.
+\`medium\`: A balance of speed and size.
+\`high\`: Spend as much time as it takes to produce the smallest possible output.",
+      "flags": [
+        "--level",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<message>",
+      ],
+      "choices": undefined,
+      "defaultValue": "built with care",
+      "description": "Message to embed in the build.",
+      "flags": [
+        "--message",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<timeout>",
+      ],
+      "choices": undefined,
+      "defaultValue": "30",
+      "description": "Seconds to wait before giving up.
+Use zero to wait forever.
+Waiting forever is not recommended.",
+      "flags": [
+        "--timeout",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show the version.",
+      "flags": [
+        "--version",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+        "-?",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": [
+    {
+      "arguments": [
+        "target",
+      ],
+      "defaultValue": "debug",
+      "description": "Name of the build target.",
+      "required": false,
+    },
+    {
+      "arguments": [
+        "sources",
+      ],
+      "defaultValue": undefined,
+      "description": "Source files to compile.",
+      "required": true,
+    },
+  ],
+  "subcommandName": "build",
+}
+`;
+
+exports[`cli help string to object > should convert "kitchen-sink clean --help" to a valid program info object 1`] = `
+{
+  "arguments": [
+    "[--all]
+kitchen-sink clean <paths> ...",
+  ],
+  "commandName": "kitchen-sink",
+  "commands": undefined,
+  "description": "Remove build products.",
+  "options": [
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Remove everything, including caches.",
+      "flags": [
+        "--all",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show the version.",
+      "flags": [
+        "--version",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+        "-?",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": [
+    {
+      "arguments": [
+        "paths",
+      ],
+      "defaultValue": undefined,
+      "description": "Specific paths to remove.",
+      "required": false,
+    },
+  ],
+  "subcommandName": "clean",
+}
+`;
+
+exports[`cli help string to object > should convert "kitchen-sink config --help" to a valid program info object 1`] = `
+{
+  "arguments": [
+    "<subcommand>",
+  ],
+  "commandName": "kitchen-sink",
+  "commands": [
+    {
+      "aliases": undefined,
+      "commandName": "get",
+      "default": undefined,
+      "description": "Print a configuration value.",
+      "parentCommandName": "kitchen-sink config",
+    },
+    {
+      "aliases": undefined,
+      "commandName": "set",
+      "default": undefined,
+      "description": "Set a configuration value.",
+      "parentCommandName": "kitchen-sink config",
+    },
+  ],
+  "description": "Read and write configuration values.",
+  "options": [
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show the version.",
+      "flags": [
+        "--version",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+        "-?",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": undefined,
+  "subcommandName": "config",
+}
+`;
+
+exports[`cli help string to object > should convert "kitchen-sink config get --help" to a valid program info object 1`] = `
+{
+  "arguments": [
+    "<key>",
+  ],
+  "commandName": "kitchen-sink config",
+  "commands": undefined,
+  "description": "Print a configuration value.",
+  "options": [
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show the version.",
+      "flags": [
+        "--version",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+        "-?",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": [
+    {
+      "arguments": [
+        "key",
+      ],
+      "defaultValue": undefined,
+      "description": "The configuration key.",
+      "required": true,
+    },
+  ],
+  "subcommandName": "get",
+}
+`;
+
+exports[`cli help string to object > should convert "kitchen-sink config set --help" to a valid program info object 1`] = `
+{
+  "arguments": [
+    "[--global]",
+    "<key>",
+    "<value>",
+  ],
+  "commandName": "kitchen-sink config",
+  "commands": undefined,
+  "description": "Set a configuration value.",
+  "options": [
+    {
+      "aliases": [
+        "-g",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Write to the global configuration file instead of the local one.",
+      "flags": [
+        "--global",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show the version.",
+      "flags": [
+        "--version",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+        "-?",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": [
+    {
+      "arguments": [
+        "key",
+      ],
+      "defaultValue": undefined,
+      "description": "The configuration key.",
+      "required": true,
+    },
+    {
+      "arguments": [
+        "value",
+      ],
+      "defaultValue": undefined,
+      "description": "The new value.",
+      "required": true,
+    },
+  ],
+  "subcommandName": "set",
+}
+`;
+
+exports[`cli help string to object > should convert "kitchen-sink doctor --help" to a valid program info object 1`] = `
+{
+  "arguments": undefined,
+  "commandName": "kitchen-sink",
+  "commands": undefined,
+  "description": "Diagnose problems with the environment.",
+  "options": [
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show the version.",
+      "flags": [
+        "--version",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+        "-?",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": undefined,
+  "subcommandName": "doctor",
+}
+`;
+
+exports[`cli help string to object > should convert "math --help" to a valid program info object 1`] = `
+{
+  "arguments": [
+    "<subcommand>",
+  ],
+  "commandName": "math",
+  "commands": [
+    {
+      "aliases": undefined,
+      "commandName": "add",
+      "default": true,
+      "description": "Print the sum of the values.",
+      "parentCommandName": "math",
+    },
+    {
+      "aliases": [
+        "mul",
+      ],
+      "commandName": "multiply",
+      "default": undefined,
+      "description": "Print the product of the values.",
+      "parentCommandName": "math",
+    },
+    {
+      "aliases": undefined,
+      "commandName": "stats",
+      "default": undefined,
+      "description": "Calculate descriptive statistics.",
+      "parentCommandName": "math",
+    },
+  ],
+  "description": "A utility for performing maths.",
+  "options": [
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show the version.",
+      "flags": [
+        "--version",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": undefined,
+  "subcommandName": undefined,
+}
+`;
+
+exports[`cli help string to object > should convert "math add --help" to a valid program info object 1`] = `
+{
+  "arguments": [
+    "[--hex-output]",
+    "[<values> ...]",
+  ],
+  "commandName": "math",
+  "commands": undefined,
+  "description": "Print the sum of the values.",
+  "options": [
+    {
+      "aliases": [
+        "-x",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Use hexadecimal notation for the result.",
+      "flags": [
+        "--hex-output",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show the version.",
+      "flags": [
+        "--version",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": [
+    {
+      "arguments": [
+        "values",
+      ],
+      "defaultValue": undefined,
+      "description": "A group of integers to operate on.",
+      "required": false,
+    },
+  ],
+  "subcommandName": "add",
+}
+`;
+
+exports[`cli help string to object > should convert "math stats --help" to a valid program info object 1`] = `
+{
+  "arguments": [
+    "<subcommand>",
+  ],
+  "commandName": "math",
+  "commands": [
+    {
+      "aliases": [
+        "avg",
+      ],
+      "commandName": "average",
+      "default": undefined,
+      "description": "Print the average of the values.",
+      "parentCommandName": "math stats",
+    },
+    {
+      "aliases": undefined,
+      "commandName": "stdev",
+      "default": undefined,
+      "description": "Print the standard deviation of the values.",
+      "parentCommandName": "math stats",
+    },
+    {
+      "aliases": undefined,
+      "commandName": "quantiles",
+      "default": undefined,
+      "description": "Print the quantiles of the values (TBD).",
+      "parentCommandName": "math stats",
+    },
+  ],
+  "description": "Calculate descriptive statistics.",
+  "options": [
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show the version.",
+      "flags": [
+        "--version",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": undefined,
+  "subcommandName": "stats",
+}
+`;
+
+exports[`cli help string to object > should convert "math stats average --help" to a valid program info object 1`] = `
+{
+  "arguments": [
+    "[--kind <kind>]",
+    "[<values> ...]",
+  ],
+  "commandName": "math stats",
+  "commands": undefined,
+  "description": "Print the average of the values.",
+  "options": [
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<kind>",
+      ],
+      "choices": [
+        "mean",
+        "median",
+        "mode",
+      ],
+      "defaultValue": "mean",
+      "description": "The kind of average to provide.",
+      "flags": [
+        "--kind",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show the version.",
+      "flags": [
+        "--version",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": [
+    {
+      "arguments": [
+        "values",
+      ],
+      "defaultValue": undefined,
+      "description": "A group of floating-point values to operate on.",
+      "required": false,
+    },
+  ],
+  "subcommandName": "average",
+}
+`;
+
+exports[`cli help string to object > should convert "math stats quantiles --help" to a valid program info object 1`] = `
+{
+  "arguments": [
+    "[<one-of-four>]",
+    "[<custom-arg>]",
+    "[<custom-deprecated-arg>]",
+    "[<values> ...]",
+    "[--file <file>]",
+    "[--directory <directory>]",
+    "[--shell <shell>]",
+    "[--custom <custom>]",
+    "[--custom-deprecated <custom-deprecated>]",
+  ],
+  "commandName": "math stats",
+  "commands": undefined,
+  "description": "Print the quantiles of the values (TBD).",
+  "options": [
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<file>",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": undefined,
+      "flags": [
+        "--file",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<directory>",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": undefined,
+      "flags": [
+        "--directory",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<shell>",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": undefined,
+      "flags": [
+        "--shell",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<custom>",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": undefined,
+      "flags": [
+        "--custom",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<custom-deprecated>",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": undefined,
+      "flags": [
+        "--custom-deprecated",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show the version.",
+      "flags": [
+        "--version",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": [
+    {
+      "arguments": [
+        "one-of-four",
+      ],
+      "defaultValue": undefined,
+      "description": undefined,
+      "required": false,
+    },
+    {
+      "arguments": [
+        "custom-arg",
+      ],
+      "defaultValue": undefined,
+      "description": undefined,
+      "required": false,
+    },
+    {
+      "arguments": [
+        "custom-deprecated-arg",
+      ],
+      "defaultValue": undefined,
+      "description": undefined,
+      "required": false,
+    },
+    {
+      "arguments": [
+        "values",
+      ],
+      "defaultValue": undefined,
+      "description": "A group of floating-point values to operate on.",
+      "required": false,
+    },
+  ],
+  "subcommandName": "quantiles",
+}
 `;
 
 exports[`cli help string to object > should convert "mdat --help" to a valid program info object 1`] = `
@@ -1606,6 +3788,145 @@ exports[`cli help string to object > should convert "prettier-detect --help" to 
 }
 `;
 
+exports[`cli help string to object > should convert "repeat --help" to a valid program info object 1`] = `
+{
+  "arguments": [
+    "[--count <count>]",
+    "[--include-counter]",
+    "<phrase>",
+  ],
+  "commandName": "repeat",
+  "commands": undefined,
+  "description": undefined,
+  "options": [
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<count>",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "How many times to repeat 'phrase'.",
+      "flags": [
+        "--count",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Include a counter with each repetition.",
+      "flags": [
+        "--include-counter",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": [
+    {
+      "arguments": [
+        "phrase",
+      ],
+      "defaultValue": undefined,
+      "description": "The phrase to repeat.",
+      "required": true,
+    },
+  ],
+  "subcommandName": undefined,
+}
+`;
+
+exports[`cli help string to object > should convert "roll --help" to a valid program info object 1`] = `
+{
+  "arguments": [
+    "[--times <n>]",
+    "[--sides <m>]",
+    "[--seed <seed>]",
+    "[--verbose]",
+  ],
+  "commandName": "roll",
+  "commands": undefined,
+  "description": undefined,
+  "options": [
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<n>",
+      ],
+      "choices": undefined,
+      "defaultValue": "1",
+      "description": "Rolls the dice <n> times.",
+      "flags": [
+        "--times",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<m>",
+      ],
+      "choices": undefined,
+      "defaultValue": "6",
+      "description": "Rolls an <m>-sided dice.
+Use this option to override the default value of a six-sided die.",
+      "flags": [
+        "--sides",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": [
+        "<seed>",
+      ],
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "A seed to use for repeatable random generation.",
+      "flags": [
+        "--seed",
+      ],
+    },
+    {
+      "aliases": [
+        "-v",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show all roll results.",
+      "flags": [
+        "--verbose",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": undefined,
+  "subcommandName": undefined,
+}
+`;
+
 exports[`cli help string to object > should convert "shared-config --help" to a valid program info object 1`] = `
 {
   "arguments": [
@@ -1819,6 +4140,176 @@ exports[`cli help string to object > should convert "snip --help" to a valid pro
   ],
   "positionals": undefined,
   "subcommandName": undefined,
+}
+`;
+
+exports[`cli help string to object > should convert "test-cli --help" to a valid program info object 1`] = `
+{
+  "arguments": [
+    "[--name <name>]",
+    "[--verbose]",
+    "<subcommand>",
+  ],
+  "commandName": "test-cli",
+  "commands": [
+    {
+      "aliases": undefined,
+      "commandName": "greet",
+      "default": undefined,
+      "description": "Greet someone by name",
+      "parentCommandName": "test-cli",
+    },
+    {
+      "aliases": undefined,
+      "commandName": "serve",
+      "default": undefined,
+      "description": "Start a server",
+      "parentCommandName": "test-cli",
+    },
+  ],
+  "description": "A test CLI for normalization verification.",
+  "options": [
+    {
+      "aliases": [
+        "-n",
+      ],
+      "arguments": [
+        "<name>",
+      ],
+      "choices": undefined,
+      "defaultValue": "world",
+      "description": "Name to greet",
+      "flags": [
+        "--name",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Enable verbose output",
+      "flags": [
+        "--verbose",
+      ],
+    },
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show the version.",
+      "flags": [
+        "--version",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": undefined,
+  "subcommandName": undefined,
+}
+`;
+
+exports[`cli help string to object > should convert "test-cli greet --help" to a valid program info object 1`] = `
+{
+  "arguments": [
+    "<name>",
+  ],
+  "commandName": "test-cli",
+  "commands": undefined,
+  "description": "Greet someone by name",
+  "options": [
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show the version.",
+      "flags": [
+        "--version",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": [
+    {
+      "arguments": [
+        "name",
+      ],
+      "defaultValue": undefined,
+      "description": "Name of the person to greet",
+      "required": true,
+    },
+  ],
+  "subcommandName": "greet",
+}
+`;
+
+exports[`cli help string to object > should convert "test-cli serve --help" to a valid program info object 1`] = `
+{
+  "arguments": [
+    "[<port>]",
+  ],
+  "commandName": "test-cli",
+  "commands": undefined,
+  "description": "Start a server",
+  "options": [
+    {
+      "aliases": undefined,
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show the version.",
+      "flags": [
+        "--version",
+      ],
+    },
+    {
+      "aliases": [
+        "-h",
+      ],
+      "arguments": undefined,
+      "choices": undefined,
+      "defaultValue": undefined,
+      "description": "Show help information.",
+      "flags": [
+        "--help",
+      ],
+    },
+  ],
+  "positionals": [
+    {
+      "arguments": [
+        "port",
+      ],
+      "defaultValue": "3000",
+      "description": "Port to listen on",
+      "required": false,
+    },
+  ],
+  "subcommandName": "serve",
 }
 `;
 

@@ -1,0 +1,14 @@
+USAGE: color --fav <fav> [--second <second>]
+
+OPTIONS:
+  --fav <fav>             Your favorite color.
+        red               - A red color.
+        blue              - A blue color.
+        yellow            - A yellow color.
+  --second <second>       Your second favorite color.
+        This is optional.
+        red               - A red color.
+        blue              - A blue color.
+        yellow            - A yellow color.
+  -h, --help              Show help information.
+

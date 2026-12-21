@@ -1,0 +1,20 @@
+OVERVIEW: Query and export images and albums from your macOS Photos.app library
+
+USAGE: aphex <subcommand>
+
+OPTIONS:
+  --version               Show the version.
+  -h, --help              Show help information.
+
+SUBCOMMANDS:
+  album-info              Get album information for given identifiers (UUID,
+                          album name, or album path)
+  photo-info              Get photo asset information for given identifiers
+                          (UUID, file name, image title, album name, or photo
+                          path)
+  export                  Export photos for given identifiers to a destination
+                          directory
+  interactive             Start an interactive session that accepts commands
+                          from stdin
+
+  See 'aphex help <subcommand>' for detailed help.

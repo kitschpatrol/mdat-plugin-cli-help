@@ -1,0 +1,40 @@
+Kitchen Sink Industries
+(c) 2026, all rights reserved
+
+OVERVIEW: Build the project from the given sources.
+
+USAGE: kitchen-sink build [<options>] [<target>] <sources> ...
+
+ARGUMENTS:
+  <target>                Name of the build target. (default: debug)
+  <sources>               Source files to compile.
+
+GLOBAL OPTIONS:
+  -v, --verbose           Enable verbose output.
+  -C, --directory, --dir <directory>
+                          Change to this directory before doing anything else.
+
+OUTPUT OPTIONS:
+  --format <format>       Format of the build report. (values: json, yaml, text; default: text)
+  --configuration-file-path <configuration-file-path>
+                          Path to a configuration file that overrides the defaults.
+
+OPTIONS:
+  --color/--no-color      Colorize the output. (default: --color)
+  --fast/--balanced/--best
+                          How hard to compress the build products. (default: --balanced)
+  --tag <tag>             Tag to apply to the build. Repeat to add more than one.
+  --jobs [<jobs>]         Number of parallel jobs to run. (default as flag: auto)
+  -dry-run                Print what would happen without doing anything.
+  --level <level>         Optimization level. (default: medium)
+        low               - Spend as little time as possible.
+        medium            - A balance of speed and size.
+        high              - Spend as much time as it takes to produce the smallest possible output.
+  --message <message>     Message to embed in the build. (default: built with care)
+  --timeout <timeout>     Seconds to wait before giving up. (default: 30)
+        Use zero to wait forever.
+
+        Waiting forever is not recommended.
+  --version               Show the version.
+  -h, -?, --help          Show help information.
+

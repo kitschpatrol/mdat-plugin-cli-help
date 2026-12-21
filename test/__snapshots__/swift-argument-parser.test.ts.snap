@@ -1,0 +1,283 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`swift argument parser invocation > should document aphex 1`] = `
+"#### Commands
+
+##### Command: \`aphex\`
+
+Query and export images and albums from your macOS Photos.app library
+
+This section lists top-level commands for \`aphex\`.
+
+Usage:
+
+\`\`\`txt
+aphex <subcommand>
+\`\`\`
+
+| Command | Description |
+| --- | --- |
+| \`album-info\` | Get album information for given identifiers (UUID, album name, or album path) |
+| \`photo-info\` | Get photo asset information for given identifiers (UUID, file name, image title, album name, or photo path) |
+| \`export\` | Export photos for given identifiers to a destination directory |
+| \`interactive\` | Start an interactive session that accepts commands from stdin |
+
+
+| Option | Description |
+| --- | --- |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\` | Show help information. |
+
+
+_See the sections below for more information on each subcommand._
+
+##### Subcommand: \`aphex album-info\`
+
+Get album information for given identifiers (UUID, album name, or album path)
+
+Usage:
+
+\`\`\`txt
+aphex album-info [--case-sensitive] [<identifiers> ...]
+\`\`\`
+
+| Positional Argument | Description |
+| --- | --- |
+| \`identifiers\` | Album identifiers (UUIDs, album names, or album paths). If no identifiers are provided, returns all albums in the library. _(Optional.)_ |
+
+
+| Option | Description |
+| --- | --- |
+| \`--case-sensitive\`<br>\`-c\` | Case sensitive matching |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\` | Show help information. |
+
+
+##### Subcommand: \`aphex photo-info\`
+
+Get photo asset information for given identifiers (UUID, file name, image title, album name, or photo path)
+
+Usage:
+
+\`\`\`txt
+aphex photo-info [--case-sensitive] [<identifiers> ...]
+\`\`\`
+
+| Positional Argument | Description |
+| --- | --- |
+| \`identifiers\` | Photo or album identifiers (UUIDs, file names, album names, image titles, or photo paths). If no identifiers are provided, returns all photos in the library. _(Optional.)_ |
+
+
+| Option | Description |
+| --- | --- |
+| \`--case-sensitive\`<br>\`-c\` | Case sensitive matching |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\` | Show help information. |
+
+
+##### Subcommand: \`aphex export\`
+
+Export photos for given identifiers to a destination directory
+
+Usage:
+
+\`\`\`txt
+aphex export [<options>] <identifiers> ...
+\`\`\`
+
+| Positional Argument | Description |
+| --- | --- |
+| \`identifiers\` | Photo or album identifiers (UUIDs, filenames, album names, or photo paths) _(Required.)_ |
+
+
+| Option | Argument | Description | Type |
+| --- | --- | --- | --- |
+| \`--case-sensitive\`<br>\`-c\` |  | Case sensitive matching |  |
+| \`--originals\`<br>\`-o\` |  | Always export original files (ignoring edits) |  |
+| \`--destination\`<br>\`-d\` | \`<destination>\` | Destination directory for exported photos (defaults to current directory) |  |
+| \`--format\`<br>\`-f\` | \`<format>\` | Re-render photos with their edits at full quality and save them in this format, like File > Export in Photos.app<br>Without this option the image file already stored in the library is copied as is, which for edited photos is a compressed JPEG or HEIC. Rendering uses private Photos APIs. | \`jpeg\` \`png\` \`tiff\` \`heic\` |
+| \`--quality\` | \`<quality>\` | JPEG quality from 0 to 1 (requires --format jpeg) |  |
+| \`--bit-depth\` | \`<bit-depth>\` | Bits per channel, 8 or 16 (requires --format tiff) |  |
+| \`--color-profile\` | \`<color-profile>\` | Color profile of rendered photos (requires --format) | \`original\` \`most-compatible\` \`display-p3\` \`srgb\` \`adobe-rgb\` |
+| \`--max-width\` | \`<max-width>\` | Scale rendered photos down to fit this width in pixels (requires --format) |  |
+| \`--max-height\` | \`<max-height>\` | Scale rendered photos down to fit this height in pixels (requires --format) |  |
+| \`--include-metadata\` |  | Write the title, caption, and keywords to rendered photos (requires --format) |  |
+| \`--include-location\` |  | Keep location metadata in rendered photos (requires --format) |  |
+| \`--preserve-alpha\` |  | Keep the transparency of rendered photos (requires --format png or tiff)<br>Photos.app flattens transparent photos onto white when it exports them. This renders such photos twice, so it is slower. |  |
+| \`--background\` | \`<background>\` | Flatten the transparency of rendered photos onto this color instead of white, as six hexadecimal digits like ff8800 (requires --format)<br>The color goes underneath after the edits are applied, so it comes out exactly as given. This renders such photos twice, so it is slower. |  |
+| \`--version\` |  | Show the version. |  |
+| \`--help\`<br>\`-h\` |  | Show help information. |  |
+
+
+##### Subcommand: \`aphex interactive\`
+
+Start an interactive session that accepts commands from stdin
+
+Usage:
+
+\`\`\`txt
+aphex interactive
+\`\`\`
+
+| Option | Description |
+| --- | --- |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\` | Show help information. |
+"
+`;
+
+exports[`swift argument parser invocation > should recursively resolve subcommand help 1`] = `
+"##### Command: \`kitchen-sink\`
+
+Exercise every corner of Swift Argument Parser's help output.
+
+This discussion is intentionally long, so that it wraps across several lines at the default terminal width of eighty columns.
+
+It also has a second paragraph.
+
+This section lists top-level commands for \`kitchen-sink\`.
+
+If no command is provided, \`kitchen-sink build\` is run by default.
+
+Usage:
+
+\`\`\`txt
+kitchen-sink [--verbose] [--directory <directory>] <subcommand>
+\`\`\`
+
+| Command | Description |
+| --- | --- |
+| \`build\`<br>\`b\`<br>\`make\` | Build the project from the given sources. _(Default command.)_ |
+| \`config\` | Read and write configuration values. |
+| \`clean\`<br>\`rm\` | Remove build products. |
+
+
+_See the sections below for more information on each subcommand._
+
+##### Subcommand: \`kitchen-sink build\`
+
+Build the project from the given sources.
+
+Usage:
+
+\`\`\`txt
+kitchen-sink build [<options>] [<target>] <sources> ...
+\`\`\`
+
+| Positional Argument | Description | Default |
+| --- | --- | --- |
+| \`target\` | Name of the build target. _(Optional.)_ | \`debug\` |
+| \`sources\` | Source files to compile. _(Required.)_ |  |
+
+
+| Option | Argument | Description | Type | Default |
+| --- | --- | --- | --- | --- |
+| \`--verbose\`<br>\`-v\` |  | Enable verbose output. |  |  |
+| \`--directory\`<br>\`--dir\`<br>\`-C\` | \`<directory>\` | Change to this directory before doing anything else. |  |  |
+| \`--format\` | \`<format>\` | Format of the build report. | \`json\` \`yaml\` \`text\` | \`text\` |
+| \`--configuration-file-path\` | \`<configuration-file-path>\` | Path to a configuration file that overrides the defaults. |  |  |
+| \`--color\`<br>\`--no-color\` |  | Colorize the output. |  | \`--color\` |
+| \`--fast\`<br>\`--balanced\`<br>\`--best\` |  | How hard to compress the build products. |  | \`--balanced\` |
+| \`--tag\` | \`<tag>\` | Tag to apply to the build. Repeat to add more than one. |  |  |
+| \`--jobs\` | \`[<jobs>]\` | Number of parallel jobs to run. (default as flag: auto) |  |  |
+| \`-dry-run\` |  | Print what would happen without doing anything. |  |  |
+| \`--level\` | \`<level>\` | Optimization level.<br>\`low\`: Spend as little time as possible.<br>\`medium\`: A balance of speed and size.<br>\`high\`: Spend as much time as it takes to produce the smallest possible output. | \`low\` \`medium\` \`high\` | \`medium\` |
+| \`--message\` | \`<message>\` | Message to embed in the build. |  | built with care |
+| \`--timeout\` | \`<timeout>\` | Seconds to wait before giving up.<br>Use zero to wait forever.<br>Waiting forever is not recommended. |  | \`30\` |
+| \`--version\` |  | Show the version. |  |  |
+| \`--help\`<br>\`-h\`<br>\`-?\` |  | Show help information. |  |  |
+
+
+##### Subcommand: \`kitchen-sink config\`
+
+Read and write configuration values.
+
+This section lists top-level commands for \`kitchen-sink config\`.
+
+Usage:
+
+\`\`\`txt
+kitchen-sink config <subcommand>
+\`\`\`
+
+| Command | Description |
+| --- | --- |
+| \`get\` | Print a configuration value. |
+| \`set\` | Set a configuration value. |
+
+
+| Option | Description |
+| --- | --- |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\`<br>\`-?\` | Show help information. |
+
+
+_See the sections below for more information on each subcommand._
+
+##### Subcommand: \`kitchen-sink config get\`
+
+Print a configuration value.
+
+Usage:
+
+\`\`\`txt
+kitchen-sink config get <key>
+\`\`\`
+
+| Positional Argument | Description |
+| --- | --- |
+| \`key\` | The configuration key. _(Required.)_ |
+
+
+| Option | Description |
+| --- | --- |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\`<br>\`-?\` | Show help information. |
+
+
+##### Subcommand: \`kitchen-sink config set\`
+
+Set a configuration value.
+
+Usage:
+
+\`\`\`txt
+kitchen-sink config set [--global] <key> <value>
+\`\`\`
+
+| Positional Argument | Description |
+| --- | --- |
+| \`key\` | The configuration key. _(Required.)_ |
+| \`value\` | The new value. _(Required.)_ |
+
+
+| Option | Description |
+| --- | --- |
+| \`--global\`<br>\`-g\` | Write to the global configuration file instead of the local one. |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\`<br>\`-?\` | Show help information. |
+
+
+##### Subcommand: \`kitchen-sink clean\`
+
+Remove build products.
+
+Usage:
+
+\`\`\`txt
+kitchen-sink clean [--all]
+kitchen-sink clean <paths> ...
+\`\`\`
+
+| Positional Argument | Description |
+| --- | --- |
+| \`paths\` | Specific paths to remove. _(Optional.)_ |
+
+
+| Option | Description |
+| --- | --- |
+| \`--all\` | Remove everything, including caches. |
+| \`--version\` | Show the version. |
+| \`--help\`<br>\`-h\`<br>\`-?\` | Show help information. |
+"
+`;

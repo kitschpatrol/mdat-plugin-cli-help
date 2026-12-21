@@ -1,0 +1,16 @@
+Kitchen Sink Industries
+(c) 2026, all rights reserved
+
+OVERVIEW: Read and write configuration values.
+
+USAGE: kitchen-sink config <subcommand>
+
+OPTIONS:
+  --version               Show the version.
+  -h, -?, --help          Show help information.
+
+SUBCOMMANDS:
+  get                     Print a configuration value.
+  set                     Set a configuration value.
+
+  See 'kitchen-sink help config <subcommand>' for detailed help.

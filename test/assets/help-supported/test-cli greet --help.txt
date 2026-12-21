@@ -1,0 +1,11 @@
+OVERVIEW: Greet someone by name
+
+USAGE: test-cli greet <name>
+
+ARGUMENTS:
+  <name>                  Name of the person to greet
+
+OPTIONS:
+  --version               Show the version.
+  -h, --help              Show help information.
+

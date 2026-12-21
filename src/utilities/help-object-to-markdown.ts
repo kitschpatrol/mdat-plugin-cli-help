@@ -72,7 +72,10 @@ export function helpObjectToMarkdown(
 			toMarkdownTable(
 				['Command', 'Argument', 'Description'],
 				programInfo.commands.map((command) => [
-					`\`${command.commandName ?? (command.default ? '[default]' : '')}\``,
+					// Combine name and aliases
+					[command.commandName ?? (command.default ? '[default]' : ''), ...(command.aliases ?? [])]
+						.map((name) => `\`${name}\``)
+						.join('<br>'),
 					command.arguments ? command.arguments.map((argument) => `\`${argument}\``).join(' ') : '',
 					`${command.description ?? ''}${command.default ? ' _(Default command.)_' : ''}`,
 				]),
@@ -194,7 +197,10 @@ function toMarkdownTable(header: string[], rows: string[][]): string {
 	markdown += `| ${header.join(' | ')} |\n`
 	markdown += `| ${header.map(() => '---').join(' | ')} |\n`
 	for (const row of rows) {
-		markdown += `| ${row.join(' | ')} |\n`
+		// Newlines in cells would end the table row. Checking first is much faster
+		// than replacing, since few rows have them.
+		const line = row.join(' | ')
+		markdown += `| ${line.includes('\n') ? line.replaceAll('\n', '<br>') : line} |\n`
 	}
 
 	return markdown

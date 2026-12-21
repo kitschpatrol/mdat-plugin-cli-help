@@ -7,5 +7,6 @@ export default knipConfig({
 		'test/assets/fixtures/yargs-cli.js',
 		'test/assets/fixtures/yargs-wrapped-cli.js',
 		'test/assets/fixtures/commander-cli.js',
+		'test/assets/fixtures/swift-argument-parser-cli.js',
 	],
 })
