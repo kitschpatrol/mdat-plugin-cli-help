@@ -206,6 +206,7 @@ Specifically, the parser handles:
 - Flag inversions like `--color/--no-color`, enumerable flags like `--fast/--best`, options with several names, and single-dash long names.
 - Values and defaults like `(values: json, yaml; default: json)`. An optional value's `(default as flag: ...)` stays in its description, since it only applies when the option is passed without a value, and so do a positional argument's values.
 - Argument discussions, including enumerated value descriptions, which are added to the description on separate lines. Command discussions are added as paragraphs after the command's abstract.
+- Indented paragraphs in command discussions, which render as fenced `sh` code blocks. Each indented line starts a new line of the example, and wrapped lines rejoin the preceding line.
 - Whether each argument is required, which Swift Argument Parser only shows in the usage line.
 - Custom usage strings, including multi-line ones.
 - Help banners, which are skipped.

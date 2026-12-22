@@ -474,9 +474,31 @@ function parseOverview(lines: string[]): string | undefined {
 
 	const overviewLines = [lines[0]!.slice(OVERVIEW_PREFIX.length), ...lines.slice(1)]
 	return joinText(
-		splitParagraphs(overviewLines).map((paragraph) => joinLines(paragraph)),
+		splitParagraphs(overviewLines).map((paragraph) => formatOverviewParagraph(paragraph)),
 		'\n\n',
 	)
+}
+
+function formatOverviewParagraph(lines: string[]): string {
+	let indent = getIndent(lines[0]!)
+	if (indent === 0) {
+		return joinLines(lines)
+	}
+
+	// Treat an indented paragraph as a shell example. Swift wraps long lines
+	// back to column zero, so only indented lines start new lines of code.
+	const code: string[] = []
+	for (const line of lines) {
+		const lineIndent = getIndent(line)
+		if (lineIndent === 0) {
+			code[code.length - 1] += ` ${line}`
+		} else {
+			indent = Math.min(indent, lineIndent)
+			code.push(line)
+		}
+	}
+
+	return ['```sh', ...code.map((line) => line.slice(indent)), '```'].join('\n')
 }
 
 /**

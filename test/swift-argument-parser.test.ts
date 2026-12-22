@@ -1,3 +1,4 @@
+import { expandString } from 'mdat'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -327,6 +328,66 @@ describe('swift argument parser format', () => {
 		const repeat = parse(readSample('repeat --help'))
 		expect(repeat.description).toBeUndefined()
 		expect(repeat.commandName).toBe('repeat')
+	})
+
+	it('should keep consecutive examples on separate lines through mdat expansion', async () => {
+		// Excerpt from `cardio --help`
+		const helpText = [
+			'OVERVIEW: Read and edit macOS Contacts.',
+			'',
+			'Start with cardio auth, which asks macOS for access.',
+			'',
+			'  cardio search rivera',
+			'  cardio get ID --json',
+			'  cardio update ID --set jobTitle=Director',
+			'',
+			'Contact data arrives on stdin and results leave on stdout. A lone - in',
+			'place of a search value or a list of identifiers reads it from stdin.',
+			'',
+			'USAGE: cardio <subcommand>',
+			'',
+			'OPTIONS:',
+			'  -h, --help              Show help information.',
+		].join('\n')
+		const markdown = helpObjectToMarkdown(parse(helpText))
+		const expanded = await expandString('<!-- example -->', { example: markdown })
+
+		expect(expanded.toString()).toContain(
+			[
+				'Start with cardio auth, which asks macOS for access.',
+				'',
+				'```sh',
+				'cardio search rivera',
+				'cardio get ID --json',
+				'cardio update ID --set jobTitle=Director',
+				'```',
+				'',
+				'Contact data arrives on stdin and results leave on stdout. A lone - in place of a search value or a list of identifiers reads it from stdin.',
+			].join('\n'),
+		)
+	})
+
+	it('should unwrap long examples and preserve relative indentation', () => {
+		const helpText = [
+			'OVERVIEW: Run a command.',
+			'',
+			'  tool run --input file.json',
+			'--verbose',
+			'  tool run <<EOF',
+			'  {',
+			'    "name": "example"',
+			'  }',
+			'  EOF',
+			'',
+			'USAGE: tool run [<options>]',
+			'',
+			'OPTIONS:',
+			'  -h, --help              Show help information.',
+		].join('\n')
+
+		expect(parse(helpText).description).toBe(
+			'Run a command.\n\n```sh\ntool run --input file.json --verbose\ntool run <<EOF\n{\n  "name": "example"\n}\nEOF\n```',
+		)
 	})
 
 	it('should parse subcommand lists', () => {
