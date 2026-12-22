@@ -9,6 +9,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [3.5.0] - 2026-12-22
+
+### Added
+
+- Generate Markdown help for Swift Argument Parser CLIs, including wrapped help, custom usage, positional arguments, option choices and defaults, and nested subcommands. Detect the format automatically or select it with `parser: "swift-argument-parser"`.
+
+### Changed
+
+- Show subcommand aliases alongside their primary names and preserve line breaks within Markdown table cells.
+
+### Fixed
+
+- Escape pipe characters in generated Markdown table cells, including in inline code, so they no longer split rows into extra columns.
+- Preserve indented examples in Swift Argument Parser command overviews as fenced shell code blocks, keeping relative indentation and rejoining wrapped lines.
+
+### Documentation
+
+- Document Swift Argument Parser selection, supported help formats, raw help fallback, and fixture regeneration in the README.
+
+### Maintenance
+
+- Add captured Swift help fixtures, parser and subcommand tests that run without a Swift toolchain, and benchmarks for parsing and Markdown rendering.
+- Raise the declared requirements for Chevrotain to ^13.6.0, lognow to ^0.8.10, and `@types/which` to ^3.0.5.
+- Refresh mdat, tsdown, and Yargs for development and update chagent to ^0.10.0 for changelog generation.
+- Update pnpm to 12.30.1 and enable skills from mdat and tsdown. Move the ESLint 10 peer exception to a pnpm override and remove the `normalize-package-data` override and `unrs-resolver` build permission.
+- Refresh GitHub Actions for CI, dependency-update pull requests, repository metadata sync, and GitHub release notes and publishing.
+
 ## [3.4.3] - 2026-12-02
 
 ### Documentation
@@ -355,3 +382,4 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 [3.4.1]: https://github.com/kitschpatrol/mdat-plugin-cli-help/compare/v3.4.0...v3.4.1
 [3.4.2]: https://github.com/kitschpatrol/mdat-plugin-cli-help/compare/v3.4.1...v3.4.2
 [3.4.3]: https://github.com/kitschpatrol/mdat-plugin-cli-help/compare/v3.4.2...v3.4.3
+[3.5.0]: https://github.com/kitschpatrol/mdat-plugin-cli-help/compare/v3.4.3...v3.5.0
