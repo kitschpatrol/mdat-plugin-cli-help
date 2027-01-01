@@ -36,10 +36,10 @@ async function getFirstBinFromPackage(): Promise<string> {
 		const packageDirectory = path.dirname(nodePackage.source)
 		const packageBin = nodePackage.data.bin
 
-		const binPath =
-			typeof packageBin === 'string'
-				? path.resolve(packageDirectory, packageBin)
-				: path.resolve(packageDirectory, String(Object.values(packageBin).at(0)))
+		const binPath = path.resolve(
+			packageDirectory,
+			typeof packageBin === 'string' ? packageBin : String(Object.values(packageBin).at(0)),
+		)
 
 		if (looksLikePath(binPath)) {
 			log.debug(`Inferred <!-- cli-help --> command to run from package.json: ${binPath}`)

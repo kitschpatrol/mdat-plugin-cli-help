@@ -45,15 +45,15 @@
 	},
 	"dependencies": {
 		"@types/which": "^3.0.5",
-		"chevrotain": "^13.6.0",
+		"chevrotain": "^13.7.0",
 		"execa": "^10.2.1",
-		"lognow": "^0.8.10",
+		"lognow": "^0.9.1",
 		"which": "^7.0.0",
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {
-		"@kitschpatrol/chagent": "^0.10.0",
-		"@kitschpatrol/shared-config": "^8.15.0",
+		"@kitschpatrol/chagent": "^0.11.0",
+		"@kitschpatrol/shared-config": "^8.16.0",
 		"@types/node": "~24.13.6",
 		"@types/yargs": "^17.0.35",
 		"bumpp": "^12.3.0",
@@ -61,7 +61,7 @@
 		"mdat": "^3.8.0",
 		"meow": "^14.1.0",
 		"shx": "^0.4.0",
-		"tsdown": "^0.23.11",
+		"tsdown": "^0.23.13",
 		"typescript": "~6.0.3",
 		"vitest": "^5.1.2",
 		"yargs": "^18.2.1"
