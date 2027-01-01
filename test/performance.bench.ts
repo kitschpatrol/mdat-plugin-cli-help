@@ -83,7 +83,7 @@ function generateYargsHelp(optionCount: number, commandCount: number): string {
 
 	lines.push('', 'Options:')
 	for (let i = 0; i < optionCount; i++) {
-		const flagName = `option-${i.toString().padStart(3, '0')}`
+		const flagName = `option-${String(i).padStart(3, '0')}`
 		lines.push(`      --${flagName}  Description for ${flagName}.  [string] [default: value-${i}]`)
 	}
 
@@ -106,7 +106,7 @@ function generateCommanderHelp(optionCount: number, commandCount: number): strin
 	]
 
 	for (let i = 0; i < optionCount; i++) {
-		const flagName = `option-${i.toString().padStart(3, '0')}`
+		const flagName = `option-${String(i).padStart(3, '0')}`
 		const padding = ' '.repeat(Math.max(2, 30 - flagName.length - 6))
 		lines.push(`  --${flagName}${padding}Description for ${flagName} (default: "value-${i}")`)
 	}
@@ -146,7 +146,7 @@ function generateMeowHelp(optionCount: number): string {
 	]
 
 	for (let i = 0; i < optionCount; i++) {
-		const flagName = `option-${i.toString().padStart(3, '0')}`
+		const flagName = `option-${String(i).padStart(3, '0')}`
 		const padding = ' '.repeat(Math.max(2, 30 - flagName.length - 6))
 		lines.push(`    --${flagName}${padding}Description for ${flagName}`)
 	}
@@ -175,7 +175,7 @@ function generateSwiftArgumentParserHelp(optionCount: number, commandCount: numb
 	]
 
 	for (let i = 0; i < optionCount; i++) {
-		const flagName = `option-${i.toString().padStart(3, '0')}`
+		const flagName = `option-${String(i).padStart(3, '0')}`
 		lines.push(
 			`  ${`--${flagName} <value>`.padEnd(labelWidth)}Description for ${flagName}. (default: value-${i})`,
 		)

@@ -351,13 +351,13 @@ class CliHelpToObjectVisitor extends parser.getBaseCstVisitorConstructor() {
 
 	// Helpers
 	private positionalParentCommandToArguments(object: Command & Option & Positional): Positional {
-		const { arguments: theArguments, parentCommandName, ...rest } = object
+		const { arguments: theArguments = [], parentCommandName, ...rest } = object
 		if (parentCommandName === undefined) {
 			return object
 		}
 
 		return {
-			arguments: [parentCommandName, ...(theArguments ?? [])],
+			arguments: [parentCommandName, ...theArguments],
 			...rest,
 		}
 	}

@@ -23,19 +23,12 @@ import { log } from './log'
 export async function getHelpMarkdown(
 	command: string,
 	helpFlag = '--help',
-	depth?: number,
+	depth: number = Number.MAX_SAFE_INTEGER,
 	subcommands: string[] = [],
 	parser: ParserOption = 'auto',
 	headingLevel = DEFAULT_HEADING_LEVEL,
 ): Promise<string> {
-	return getHelpMarkdownInternal(
-		command,
-		subcommands,
-		helpFlag,
-		depth ?? Number.MAX_SAFE_INTEGER,
-		parser,
-		headingLevel,
-	)
+	return getHelpMarkdownInternal(command, subcommands, helpFlag, depth, parser, headingLevel)
 }
 
 async function getHelpMarkdownInternal(
